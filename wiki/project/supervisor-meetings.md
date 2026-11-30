@@ -132,8 +132,8 @@ isteğiyle `/meeting-4/`, `/meeting-5/` sayfalarına ve rapor arşivindeki ilgil
 
 **Görünürlük:** Meeting 4 (13 Kasım 2026) ve Meeting 5 (30 Kasım 2026) sitede açıktır: kartlar,
 `/meeting-4/` ve `/meeting-5/` sayfaları, `/downloads/meeting-4-2026-11-13-a19be20f5a.pdf` ve
-`/downloads/meeting-5-2026-11-27-cfa6f98ad5.pdf`. Meeting 4'ün imzasız formu 13 Kasım 2026'da Teams'e
-yüklendi (proje sahibinin beyanı). `landing/archive/reports/manifest.json` iki kaydı da yayımlanmış
+`/downloads/meeting-5-2026-11-27-cfa6f98ad5.pdf`. İmzasız formlar Teams'e yüklendi: Meeting 4
+13 Kasım 2026'da, Meeting 5 30 Kasım 2026'da (proje sahibinin beyanı). `landing/archive/reports/manifest.json` iki kaydı da yayımlanmış
 olarak tutar.
 
 ## Rules
