@@ -18,6 +18,7 @@ doldurulur, danışmana imzalatılır ve bir hafta içinde dersin MS Teams kanal
 | 2 | 2026-10-16 | Formda işaretlenmedi (imzasız) | 2026-10-23 |
 | 3 | 2026-10-30 | Formda işaretlenmedi (imzasız) | 2026-11-06 (planlanan haftalık görüşme) |
 | 4 | 2026-11-13 | Formda işaretlenmedi (imzasız) | 2026-11-27 |
+| 5 | 2026-11-27 | Formda işaretlenmedi (imzasız) | — |
 
 2026-10-09'da danışmanla benzer projelerden nerede ayrışılacağı konuşuldu (proje sahibinin beyanı); bunun formu yok. Toplantı 2'nin hazırlık belgeleri ve ekibin doldurduğu form: `wiki/thesis/meeting/2026-10-16/` (gündem: `04-gundem.md`, form: `build/supervisor-meeting-form.docx`).
 
@@ -124,17 +125,16 @@ Proje sahibinin isteğiyle, daha sonra düzenlemesi için 13 Kasım 2026 tarihli
 27 Kasım 2026 tarihli Meeting 5 formları hazırlandı. Tarihler, kullanıcının paylaştığı Teams
 ödev ekranlarındaki tarihlerdir. Normal tutanak dili kullanıldı; imza ve değerlendirme alanları
 boştur. Meeting 4 yapıldıktan sonra proje sahibi formun toplantıda konuşulanı yansıttığını teyit etti;
-Meeting 5 formu toplantı yapılana kadar taslaktır.
+Meeting 5 formu 30 Kasım 2026'da proje sahibinin isteğiyle yayımlandı.
 
 Word, PDF ve üretim betiği: `wiki/thesis/meeting/drafts/`. Hazırlanan PDF'ler kullanıcının
 isteğiyle `/meeting-4/`, `/meeting-5/` sayfalarına ve rapor arşivindeki ilgili kartlara bağlandı.
 
-**Görünürlük:** Meeting 4, toplantının yapıldığı 13 Kasım 2026'da yayımlandı; proje sahibi
-toplantıda formdaki içeriğin konuşulduğunu teyit etti. İmzasız form aynı gün Teams'e yüklendi
-(proje sahibinin beyanı). Kart, `/meeting-4/` sayfası ve
-`/downloads/meeting-4-2026-11-13-a19be20f5a.pdf` sitede açıktır. Meeting 5 gizlidir: web dosyaları
-`landing/archive/reports/` altında saklanır, geri açma bilgisi aynı klasördeki `manifest.json`
-içindedir. Tarihe bağlı otomatik yayın ayarlanmadı; yeniden yayın kullanıcı isteğiyle yapılır.
+**Görünürlük:** Meeting 4 (13 Kasım 2026) ve Meeting 5 (30 Kasım 2026) sitede açıktır: kartlar,
+`/meeting-4/` ve `/meeting-5/` sayfaları, `/downloads/meeting-4-2026-11-13-a19be20f5a.pdf` ve
+`/downloads/meeting-5-2026-11-27-cfa6f98ad5.pdf`. Meeting 4'ün imzasız formu 13 Kasım 2026'da Teams'e
+yüklendi (proje sahibinin beyanı). `landing/archive/reports/manifest.json` iki kaydı da yayımlanmış
+olarak tutar.
 
 ## Rules
 
@@ -165,4 +165,4 @@ Ders belgeleri çalışma alanının dışında, ders reposunda durur (`/Users/e
 
 ## Last updated
 
-2026-11-13
+2026-11-30
