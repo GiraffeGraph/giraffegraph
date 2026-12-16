@@ -7,13 +7,11 @@ Bu klasör proje reposunun (`GiraffeGraph/giraffegraph`, 2026-11-09 itibarıyla 
 (`giraffegraph-core/`) ve veri (`data/`) aynı repodadır. Projenin kod dışındaki bütün bağlamı buradadır: yaşayan sayfalar, literatür taraması,
 tarihli kaynak paketleri, tez ve makale taslakları.
 
-**Proje:** *A Human-in-the-Loop Knowledge Graph Generation Engine for Preventing Hallucination and
-Schema Drift in LLMs: An Application on Hadith Isnad Chains.* LLM destekli, insan onaylı bir bilgi
-grafı üretim motoru (GiraffeGraph Core); ilk vaka hadis isnad zincirleri, üzerine RAG tabanlı
-soru-cevap katmanı. Projenin tek iddiası ve onu taşıyan üç parça: `project/overview.md`, "Çerçeve".
+**GiraffeGraph**, Arapça hadis metinlerinden kimin kimden rivayet ettiğini çıkarır. Her bağlantının hangi ifadeye dayandığını ve nasıl kabul edildiğini izlemeyi amaçlar. Araştırma sorumuz, otomatik kontroller ve insan incelemesi eklendiğinde hangi hataların azaldığıdır.
 
-**Açık ana soru:** işlediğimiz verinin ve ürettiğimiz çıktının doğru olduğunu nasıl ölçeriz?
-→ `evaluation/correctness-measurement.md`
+**Ekip için başlangıç** — [Bir örnekle projeyi öğren](project/overview.md) · [18 Aralık görüşmesini aç](thesis/meeting/2026-12-18/brief.html) · [Finale kadar yapılacakları gör](project/roadmap.md). Sunum dosyasını indirip tarayıcıda açın.
+
+**Ölçüm** — [İsim, sıra ve kimlik ne zaman doğru sayılır?](evaluation/correctness-measurement.md) · [Modelin atladığı isimleri fark edebilir miyiz?](evaluation/engine-experiments.md)
 
 **Yığın (Core):** Python 3.12 · FastAPI · Postgres 16 · Neo4j 5 · Next.js 15 iç panel.
 
@@ -106,4 +104,4 @@ Tam ölçüt: `architecture/context-quality.md`.
 
 ## Last updated
 
-2026-11-09
+2026-12-16

@@ -57,10 +57,8 @@ Implemented:
 
 Verified:
 
-- Real databases. The 12 tests marked `real_db` run the Alembic migrations, the isnad flow and the
-  review decisions against Postgres and Neo4j. They passed on 2026-10-12 against PostgreSQL 16 and
-  Neo4j 5.26 in local containers; the output of that run is not stored in the repository. See
-  [Run the backend tests](#run-the-backend-tests) for how to run them.
+- Real databases. On 2026-12-16 the backend suite passed against PostgreSQL 16 and Neo4j 5,
+  including a 100-hadith rule-based round trip. See [Run the backend tests](#run-the-backend-tests).
 - Real LLM runs. On 2026-10-12 the `anthropic` provider was run with Claude Haiku 5.5 at effort
   `low` on 300 hadiths in three conditions, next to the rule-based provider. The run reports, the
   analyses and the comparison tables are in [`evaluation/results/`](evaluation/README.md#results).
@@ -160,8 +158,8 @@ uv sync --extra dev
 uv run pytest -q
 ```
 
-285 tests are collected. Without the variables below the result is 273 passed and 12 skipped; the 12
-carry the `real_db` marker.
+Without the variables below, pytest skips the tests marked `real_db`. The pilot sample in
+`wiki/sources/claude-science-results/` is required even for the in-memory tests.
 
 The `real_db` tests run against real servers. Set these variables to servers that are running and
 run the suite again, or select the marker:
@@ -176,6 +174,14 @@ run the suite again, or select the marker:
 ```bash
 uv run pytest -q -m real_db
 ```
+
+To rehearse the 100-hadith API scenario and display graph counts, run
+`uv run --no-sync python -m pytest -q -rP -k hundred_hadiths` with the variables above.
+Check that it passes without skips. It takes every third row starting at index zero in
+`data/eval/sixbooks-fresh/hadiths.json`, creates a project, runs the rule-based provider,
+checks quotes and automatic acceptance through the chain API and compares names and directed links
+with Neo4j. The test uses neither a browser nor a hosted model. It measures persistence and
+traceability, not extraction quality or human decisions.
 
 The Postgres role must be allowed to create databases: every use gets its own scratch database, so
 the database named in the DSN is not written to. Neo4j has a single database; the graph written for

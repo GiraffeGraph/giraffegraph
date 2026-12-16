@@ -17,6 +17,24 @@ neyi gösterip neyi göstermediğini tek yerde tutmak. Ham sayılar sonuç dosya
 Statü: ölçüm. Bu sayfadaki hiçbir sayı doğruluk değildir. Referanslar platform ya da kural etiketidir;
 insan altın standardı yoktur ve hiçbir koşuyu insan incelemedi.
 
+## İnceleme kuyruğu neyi kaçırıyor?
+
+**16 Aralık 2026, keşif analizi.** 12 Ekim'deki 300 hadisin kayıtlı çıktıları, İfta platformunun sıralı ad listesi ve gevşek eşleşme (M2) kullanıldı. Yeni model çağrısı veya insan değerlendirmesi yapılmadı. [Betik](../../giraffegraph-core/evaluation/review_signals.py) · [Sonuç dosyası](../../giraffegraph-core/evaluation/results/2026-12-16-review-signals/extra-tables-ifta.json)
+
+**Yazılmış bir adı kontrol etmek.** Yalnız şema yapısını alan modelde 1.688 ad önerisinin 145'i referansla eşleşmedi. Her iki yönteme de 155 önerilik inceleme hakkı verdik. Adı alıntıda aramak 122 uyuşmazlık buldu. En düşük güven puanından başlayınca eşit puanların sırasına göre **16 ile 50 arasında** uyuşmazlık bulunabiliyor. İlk 65 öneride 16 uyuşmazlık var. Kalan 90 yer için aynı 0,80 puanı alan 210 öneri yarışıyor, bunların 34'ü uyuşmuyor. Alt ve üst sınır olası bütün eşitlik çözümlerini kapsar. H1'in insan etiketli sınaması hâlâ gerekli.
+
+**Hiç önerilmeyen adı fark etmek.** Burada birim tek bir ad değil, bir hadistir. Yalnız grafa yazılmış çalışmaları inceliyoruz. Kural tabanlı ayrıştırıcının önerdiği adlardan en az biri modelin doğrulamadan geçen listesinde M2 ile eşleşmiyorsa hadisi seçiyoruz. Seçim sırasında cevap anahtarı kullanılmıyor. Ardından İfta listesinden en az bir adın model listesinde karşılıksız kalıp kalmadığına bakıyoruz.
+
+| Model koşulu | Yazılan hadis | Sıralı liste tam eşleşti | En az bir eksik | Uyarı | Eksik ve uyarılı | Uyarı var, eksik yok | Eksik, uyarı yok |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yalnız şema yapısı | 190 | 127 | 54 | 50 | 36 | 14 | 18 |
+| İsnad ipuçları, tüm hadis | 294 | 205 | 87 | 88 | 64 | 24 | 23 |
+| İsnad ipuçları, zincir başına | 295 | 193 | 100 | 91 | 67 | 24 | 33 |
+
+İkinci satırda 88 hadise bakmak, 87 eksik listenin 64'üne ulaşır. Aynı 294 hadisten 88’ini eşit olasılıkla, tekrarsız seçseydik beklenen sayı 88 × 87 / 294 ≈ 26 olurdu. Bu, rastgele seçim için matematiksel beklentidir. Kalan 206 hadisin 23'ünde de eksik vardır. Uyarı verilen hadiste gerçekten atlanan ad ile kuralın bulduğu ad farklı olabilir. Eklenen veya sırası değişen isimler de tam eşleşmeyi bozabilir. Çalışmaların yazılabilen alt kümeleri farklı olduğu için bu tabloyla modelleri sıralamayın.
+
+**Öneri.** Uyarıyı insanın bakacağı hadisleri sıralamak için sınayın. Otomatik ad eklemeyin. Aynı sayıda hadisi rastgele seçmekle karşılaştırın, eksik bulunan hadis sayısını ve inceleme süresini kaydedin. Geliştirme sırasında görülmemiş metinler ve bağımsız insan referansıyla tekrarlayın. Bu yardımcı deney motora eklenmedi, K0–K4 koşullarını değiştirmez.
+
 ## Tasarım
 
 | Öğe | Değer |
@@ -310,4 +328,4 @@ hükmü değildir (`data/README.md`, "What the labels are").
 
 ## Last updated
 
-2026-10-12
+2026-12-16

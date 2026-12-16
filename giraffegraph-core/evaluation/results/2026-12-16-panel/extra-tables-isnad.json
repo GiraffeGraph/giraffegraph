@@ -1,0 +1,16 @@
+{
+  "commit": "34283bd",
+  "input_sha256": "15d3cecdac5b502233cb9725469a41732a9711d47c8d4e145ab8808b310ab0da",
+  "source": "data/eval/sixbooks-fresh/hadiths.json [::3]",
+  "workflow": "Next.js / FastAPI / PostgreSQL 16 / Neo4j 5",
+  "provider": "rule_based_isnad",
+  "accepted_by": "auto_validated",
+  "hadiths": 100,
+  "node_count": 402,
+  "relation_count": 426,
+  "names_checked_across_hadiths": 526,
+  "links_checked": 426,
+  "source_quote_and_policy_checked": true,
+  "graph_matches_chain_views": true,
+  "human_review": false
+}

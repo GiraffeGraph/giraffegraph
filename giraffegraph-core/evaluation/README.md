@@ -73,8 +73,7 @@ uv run --no-project --python 3.12 --with pytest python -m pytest -q evaluation/t
 The pilot regression tests read `pilot_isnad.py` and `pilot_sample.json` from
 `../../wiki/sources/claude-science-results` (override with `GIRAFFEGRAPH_PILOT_DIR`) and are skipped when the
 files are absent. Add `--with numpy --with scipy` to also run the per-hadith comparison against the
-pilot's own scorer. With the pilot files present and without numpy and scipy the result is 69 passed
-and 1 skipped.
+pilot's own scorer. Without numpy and scipy the pilot scorer comparison is skipped.
 
 ## Silver labels are not accuracy
 
@@ -240,3 +239,37 @@ classifies every Narrator candidate that the value-in-quotation check flagged by
 (Latin transliteration, kinship reference replaced by a name, grammatical case, other) and reports
 which unmatched mentions name the Prophet or have a name that does not occur in the text. The class
 definitions are in the module docstring and in the output file.
+
+## Reproduce the review analysis
+
+From the repository root, using Python 3.12, run
+`python giraffegraph-core/evaluation/review_signals.py` and compare stdout with
+[`extra-tables-ifta.json`](results/2026-12-16-review-signals/extra-tables-ifta.json).
+It reads saved outputs from `data/core-backup`. The first table counts proposed mentions at
+the same review budget, including the extreme possible tie breaks. The second counts committed
+hadiths where the rule parser suggests a mention absent from validated model output. Both use M2
+and Ifta platform labels. The 50 pilot texts in the annotation sheet were used to develop the
+parser. Prepare an independent sheet from the agreed sample with `build_sheet.py --out`.
+
+## Reproduce the supporting studies
+
+From a clean clone at the repository root, use Python 3.12. These commands need no model API.
+The first check compares the AR-Sanad simulation with the saved policy results. The second
+recomputes statistics from archived responses and judgements, without rerunning agents.
+
+```bash
+work_dir=$(mktemp -d)
+python giraffegraph-core/evaluation/identity_ledger.py \
+  --ar-sanad data/eval/ar-sanad-identity/chains.jsonl data/eval/ar-sanad-identity/narrators.csv \
+  --out "$work_dir/ledger.json"
+python - "$work_dir/ledger.json" <<'PY'
+import json, sys
+from pathlib import Path
+saved = Path("giraffegraph-core/evaluation/results/2026-10-13-identity-ledger/identity-ledger.json")
+assert json.loads(Path(sys.argv[1]).read_text())["ar_sanad"] == json.loads(saved.read_text())["ar_sanad"]
+PY
+qa=data/cache-and-ledger/data/agent-qa
+tar -xzf "$qa/runs.tar.gz" -C "$work_dir"
+python -I "$qa/analyse.py" "$work_dir" "$qa/questions.json" "$work_dir/qa.json"
+cmp "$qa/analysis.json" "$work_dir/qa.json"
+```

@@ -73,6 +73,7 @@ wiki/                         # GiraffeGraph/giraffegraph reposunun klasörü
   thesis/                     # tez ve makale (İngilizce, Türkçe sürümleriyle), proje önerisi, TÜBİTAK formu
     README.md                 # statü, bölüm başına dayanak, derleme komutu, derlemenin dayandığı dosyalar
     build.py  build_paper.py  # derleme betikleri
+    meeting/2026-12-18/brief.html  # danışman görüşmesi için çevrimdışı sunum
     chapters/                 # 00-front.md … 10-appendix.md
     figures/                  # build.py'nin ölçüm dosyalarından çizdiği şekiller
     build/thesis.pdf          # tezin okunacak çıktısı
@@ -120,4 +121,4 @@ wiki/                         # GiraffeGraph/giraffegraph reposunun klasörü
 
 ## Last updated
 
-2026-10-13
+2026-12-16

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`/Users/efe/projects/GiraffeGraph` altındaki her klasörün ne olduğunu, hangi repoda durduğunu ve
+`/Users/efe/projects/academic/GiraffeGraph` altındaki her klasörün ne olduğunu, hangi repoda durduğunu ve
 bitirme projesiyle ilişkisini tek yerde tutmak. Çalışma alanının başka bir makinede nasıl kurulacağını
 söyler.
 
@@ -43,8 +43,8 @@ Boyut bilgisi 2026-10-08'de `du -sh` ile okundu; `data/` satırı 2026-10-12'de;
   üç yer aynı görevde güncellenir: Core testleri
   (`giraffegraph-core/evaluation/tests/conftest.py`, `backend/tests/unit/test_hadith_segmenter.py`,
   `backend/tests/unit/test_hadith_normalization.py`), `data/README.md` ve tez derleme betiği
-  (`wiki/thesis/build.py`, `BIB_FILES`). Gerekçe: pilot regresyon testleri dosyayı bulamazsa
-  hata vermez, atlanır; kırılma fark edilmez.
+  (`wiki/thesis/build.py`, `BIB_FILES`). Gerekçe: backend testleri zorunlu pilot dosyası bulunmazsa
+  hata verir. Değerlendirme testlerinde eksik pilot dosyası atlamaya yol açar.
 - MUST: T.C. kimlik numarası, imza ve gerçek erişim anahtarları repoya eklenmez. Proje sahibinin
   2026-11-09 kararıyla repo public yapıldı; öğrenci numaraları gizlilik engeli sayılmadı. Bu karar,
   `data/` ve `wiki/thesis/` için önceki genel private tutma kuralının yerini alır. `data/raw/` ve
@@ -102,11 +102,7 @@ sha256 değerleri `data/raw_manifest.json` ve `data/README.md` içinde).
   yoktur. Değişiklik listesinde olmayıp kodda duranlar: `anthropic` sağlayıcısı, proje oluştururken şablon
   şemasının uygulanması, toplu yükleme ve işleme uçları, zincir okuma uçları ve paneldeki "Zincirler"
   sekmesi, deney koşucusu ve yanıt önbelleği. Davranış: `wiki/domains/hadith/isnad-pipeline.md`.
-- Core testleri (2026-10-13): `backend` içinde 285 test toplanır; bellek içi depoyla 273'ü geçer, `real_db`
-  işaretli 12'si atlanır. `evaluation` testleri numpy ve scipy ile 72 geçer; onlarsız 1'i atlanır. `real_db`
-  testleri 2026-10-12'de yerel konteynerlerde PostgreSQL 16 ve Neo4j 5.26'ya karşı koşuldu ve 12'si de
-  geçti; o koşunun çıktısı dosya olarak kayıtlı değil. Komutlar: `giraffegraph-core/README.md`,
-  "Run the backend tests".
+- Core testleri (2026-12-16) PostgreSQL 16 ve Neo4j 5 ile 286 geçti. NumPy ve SciPy ile değerlendirme paketinde 83 test geçti. Tekrar çalıştırma adımları ve 100 hadislik testin sınırı [Core README](../../giraffegraph-core/README.md#run-the-backend-tests) ve [ölçüm kılavuzunda](../../giraffegraph-core/evaluation/README.md).
 - Ölçüm çıktıları `giraffegraph-core/evaluation/results/2026-10-12-*/` altındadır (beş klasör); okuma
   kılavuzu `wiki/evaluation/engine-experiments.md`. LLM yanıt önbelleği
   `giraffegraph-core/backend/var/llm-cache/` altındadır ve depoda yok sayılır.
@@ -122,12 +118,12 @@ sha256 değerleri `data/raw_manifest.json` ve `data/README.md` içinde).
 
 ## Verification checklist
 
-- [ ] `ls /Users/efe/projects/GiraffeGraph` çıktısındaki her klasör tabloda var
+- [ ] `ls /Users/efe/projects/academic/GiraffeGraph` çıktısındaki her klasör tabloda var
 - [ ] Çalışma alanı kökünde `giraffegraph-core/`, `data/`, `landing/`, `wiki/`, `.github/`, `CLAUDE.md`, `README.md` ve `.gitignore` dışında bir şey yok
 - [ ] Core durumu notu `git log -1 -- giraffegraph-core` ile uyumlu
-- [ ] Test sayıları `cd giraffegraph-core/backend && uv run pytest -q` çıktısıyla aynı
+- [ ] Test sayıları gerçek veritabanı değişkenleri tanımlı ortamda `cd giraffegraph-core/backend && uv run --no-sync python -m pytest -q` çıktısıyla aynı
 - [ ] `du -sh data` çıktısı tablodaki boyutla uyumlu
-- [ ] `gh repo view GiraffeGraph/giraffegraph --json visibility` çıktısı `PRIVATE`
+- [ ] `gh repo view GiraffeGraph/giraffegraph --json visibility` çıktısı `PUBLIC`
 - [ ] Pilot dosyalarına dayanan testler atlanmıyor: `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy python -m pytest -q giraffegraph-core/evaluation/tests` çıktısında atlanan test yok
 
 ## Related docs
@@ -144,4 +140,4 @@ sha256 değerleri `data/raw_manifest.json` ve `data/README.md` içinde).
 
 ## Last updated
 
-2026-11-09
+2026-12-16

@@ -45,7 +45,7 @@ Ilk asamada backend tarafinda sunlar kurulur:
 
 ## Gelistirme
 
-Testler `memory` backend ile calisir; Postgres ve Neo4j gerekmez. `real_db` isaretli 12 test,
+Testler `memory` backend ile calisir; Postgres ve Neo4j gerekmez. `real_db` isaretli testler,
 `GG_TEST_POSTGRES_DSN`, `GG_TEST_NEO4J_URI` ve `GG_TEST_NEO4J_PASSWORD` tanimli degilse atlanir
 (ayrinti: [`tests/README.md`](tests/README.md)).
 

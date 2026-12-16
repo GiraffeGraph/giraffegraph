@@ -1,87 +1,114 @@
-# Durum ve sıradaki işler
+# GiraffeGraph yol haritası
+
+**İlk iş uzman takvimini ve bağımsız etiketlenecek metinleri kesinleştirmek.** Motoru bugün yeniden sınayabiliriz. İki kişinin birbirinden bağımsız çalışmasını ve uzman kararını teslim gecesine bırakamayız.
+
+[Projeyi örnekle öğren](overview.md) · [18 Aralık sunumu](../thesis/meeting/2026-12-18/brief.html) · [Kapsam kararları](open-decisions.md)
 
 ## Purpose
 
-Projenin bugün nerede durduğunu ve bundan sonra hangi işin hangisini beklediğini tek sayfada vermek.
-Yeni bir oturumun ya da ekibe yeni katılan birinin "şimdi ne yapılır" sorusuna cevabıdır.
+Ekibin hangi işi neden yaptığını, kimin üstleneceğini ve neyi gösterince bitmiş sayacağını belirlemek.
 
 ## Scope
 
-- In: çalışan ve ölçülmüş olanın özeti, açık işler, işler arası bağımlılık, her işin hangi taahhüdü
-  karşıladığı
-- Out: takvim ve notlandırma (`wiki/project/overview.md`, `wiki/project/supervisor-meetings.md`), ölçüm
-  ayrıntısı (`wiki/evaluation/`), altı aylık iş paketleri
-  (`wiki/sources/claude-science-results/06_6_aylik_is_plani.md`)
+CSE 491 kabul ölçütleri [önerinin §3 bölümünden](../thesis/proposal/proposal.md), görevler [5. toplantı formundan](../thesis/meeting/drafts/10_CSE491_Meeting5.pdf) gelir. Tarihler ve aşağıdaki sıra **18 Aralık 2026 Cuma günü görüşülecek öneridir**. Final için kesin gün kayıtlı değil. [Ara rapor](../thesis/midterm/report.md) ve [TÜBİTAK formu §2.7](../thesis/tubitak/form.md) dönem sınırını birlikte tarif eder.
 
-## Bugün elde olan (2026-10-13)
+## Cuma günü söyleyeceğimiz şey
 
-| Ne | Durum | Nerede |
+> Hocam, bir hadiste kimin kimden aktardığını graf üzerinde gösteriyoruz. Her bağlantıdan kaynak cümleye ve kabul gerekçesine dönebiliyoruz. Yüz hadisle teknik akışı sınadık. Asıl araştırma sorumuz, kontroller ve insan incelemesi eklenince hangi hataların azaldığı. Özellikle modelin hiç yazmadığı isimleri normal kontroller göremiyor. Bunu işaretlemek için küçük bir deney yaptık. Şimdi elli hadiste bağımsız insan etiketleriyle sonuçları sınamak istiyoruz.
+
+Görüşme sırası önerisi — Bir örnek göster, teknik kanıtı aç, eksik ravi deneyini göster, şu kararları al.
+
+1. **Kabul.** Gerçek veritabanında 100 hadislik kural tabanlı panel provası ile ayrıca model ve insan incelemesi örneği S1–S2 için yeterli mi? Yüzünün de modelle çalışması bekleniyorsa gösterim takvimini buna göre ayıralım.
+2. **Veri.** Öneride Arapça kaynak Sanadset. Hazır 50'lik tablo geliştirme pilotu. Pilot dışında, altı kitabı kapsayan hangi 50 kaynak metni sabitleyelim? TÜBİTAK'ın 300'lük kümesinden seçmek için kaynak eşleşmesi ve kapsam onayı gerekir.
+3. **İnsan.** Kılavuza kimler hangi gün bakabilir? Üç uzman hedefi için iletişim ve teslim günlerini belirleyelim. Biri katılamazsa önerideki iki uzman seçeneğini kullanalım mı? İki uzmanın da yetişmediği durumda eksik ölçümleri nasıl teslim edeceğimizi kararlaştıralım.
+4. **Takvim.** Final raporu, demo süresi, teslim günü ve beş formun imza durumunu teyit edelim. Eksik ravi uyarısını ek deney olarak tutalım mı?
+
+Toplantıdan çıkarken her açık işin yanına **isim, gün ve teslim edilecek dosyayı** yazın. Kararları görüşmeden sonra [toplantı kaydına](supervisor-meetings.md) işleyin.
+
+## Ne kadarını kanıtladık?
+
+| Önerideki ölçüt | Doğrulanan | Kabul için kalan |
 |---|---|---|
-| Çalışan motor | Hadis metni yüklenir, isnad bölütlenir, kural tabanlı ya da LLM sağlayıcısı aday üretir, kapılar adayı kabul eder ya da incelemeye yollar, onaylanan tek işlemde grafa yazılır. Testler: 273 geçer, 12'si gerçek veritabanı ister | `giraffegraph-core/`, `wiki/domains/hadith/isnad-pipeline.md` |
-| Panel | Yükle, çıkar, incele, oku akışı; Türkçe arayüz | `giraffegraph-core/frontend/` |
-| Ölçüm kiti | Motordan bağımsız puanlayıcı (M1 / M2, eşli bootstrap), koşu karşılaştırma ve kimlik taban çizgisi betikleri | `giraffegraph-core/evaluation/` |
-| Ölçüm | 300 hadiste dört koşul, İfta platform etiketine karşı; değer-alıntı kapısının yakalama gücü; güven skorunun ayırma gücü; ad yazımıyla kimliğin taban çizgisi | `wiki/evaluation/engine-experiments.md` |
-| Veri | Üç dış etiketli veri ailesi indirildi, üç değerlendirme kümesi kuruldu | `data/README.md` |
-| Emsal taraması | Emsal çalışmaların ölçüm yöntemi birincil kaynaktan okundu; 38 makalelik metrik taraması | `wiki/evaluation/related-work.md`, `wiki/evaluation/literature-map.md` |
-| Yazı | Tez taslağı (55 sayfa) ve makale biçimli taslak (11 sayfa); ekip ve danışman okumadı, gönderilmedi | `wiki/thesis/README.md` |
+| S1 · 100 hadis | 16 Aralık 2026 tarihinde aynı 100 hadis hem otomatik testte hem Next.js panelinden yüklenerek PostgreSQL 16 ve Neo4j 5 ile işlendi. [Panel sonucu](../../giraffegraph-core/evaluation/results/2026-12-16-panel/extra-tables-isnad.json) | Bu koşu kural tabanlı. Model ve insan örneğini ayrıca göster, danışmanla kabul kapsamını teyit et. |
+| S2 · Her olgunun izi | Paneldeki 526 ad kaydı 402 düğümde toplandı. Graf düğümleri ve 426 yönlü bağlantı okuma ekranını besleyen API ile karşılaştırıldı. Görünen her ad ve bağlantı için özgün alıntı ve otomatik kabul kontrol edildi. | İnsan kabulü, ret, düzeltme ve eksik kanıt yollarını aynı gözle denetle. Açık iş varken yazma engelini ve yinelenen yazımda kopya oluşmadığını göster. |
+| S3 · Dört yöntem | 300 hadislik hazır etiket karşılaştırması ve puanlayıcı mevcut. Bu dört çalışma farklı istemler ve ayrıştırma yöntemleri kullanıyor. | İnsan referanslı **aynı 50 metinde** kural, ham model, kontrollü model, kontrollü model + insan karşılaştırması gerekiyor. |
+| S4 · İnsanlar arası uyum | [Kılavuz ve araçlar](../../giraffegraph-core/evaluation/annotation/) hazır. Tamamlanmış bağımsız tablolar ve uzman kararları doğrulanamadı. | İki etiketleyicinin karşılıklı F1'i, üç uzmanın Fleiss’ kappa değeri, tartışmalı öğe sayısı, süreler. |
+| S5 · İki destek çalışması | 16 Aralık'ta temiz yerel klonda AR-Sanad benzetimi ile arşivlenmiş ajan cevaplarının analizi kayıtlı sonuçlarla eşleşti. [Komutlar](../../giraffegraph-core/evaluation/README.md#reproduce-the-supporting-studies) | Finalde kullanılan her sayıyı ilgili çıktı alanına bağla. Ajan cevapları tekrar puanlanmadı, kayıtlı hükümlerden istatistikler yeniden hesaplandı. |
 
-Ölçümlerin ortak sınırı: referans insan altın standardı değildir ve hiçbir koşuda bir insan inceleme
-kararı vermedi. Projenin adındaki "insan döngüsü" kodda vardır, ölçümde yoktur.
+**Panel provasını tekrarlamak için** [Core'u başlatın](../../giraffegraph-core/README.md). Aşağıdaki komutu depo kökünde çalıştırın. Yeni projede **Metin yükle** adımında oluşturulan dosyayı seçin. Ardından **Zincirleri çıkar → Kurallarla → 100 hadisin zincirini çıkar → Zincirleri oku** yolunu izleyin. Son ekranda “100 hadis grafta” yazısını, örnek bir zincirde kabul gerekçesini ve kaynak alıntısını açın.
 
-## Sıradaki işler (öneri)
+```bash
+python3 - <<'PY'
+import json, tempfile
+from pathlib import Path
+rows = json.loads(Path("data/eval/sixbooks-fresh/hadiths.json").read_text())[::3]
+output = Path(tempfile.mkdtemp()) / "100-hadis.json"
+output.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+print(output)
+PY
+```
 
-Bu sıra bir öneridir; ekip ve danışman onaylamadı. Sıralamanın gerekçesi bağımlılıktır: üstteki iş
-bitmeden alttakinin emeği boşa gidebilir.
+S1–S2 testinin kaynağı [test_hundred_hadiths_from_api_to_graph_and_back](../../giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py). Veritabanı testi yalnızca o koşuda yazılanların izini sınar. İsmin gerçek kişiye bağlandığını veya zincirin eksiksiz olduğunu kanıtlamaz. [S3 ön ölçümleri ve eksik ravi deneyi](../evaluation/engine-experiments.md).
 
-| Sıra | İş | Neyi bekler | Neyi karşılar |
-|---|---|---|---|
-| 1 | **Kararlar.** CSE 491 proje önerisi tek proje çerçevesiyle yazılır ve danışmana sunulur (son gün 2026-10-18; çerçeve `wiki/project/overview.md`, "Çerçeve"); tez, makale ve öneri taslakları bu çerçevededir. TÜBİTAK formu taslağındaki (`wiki/thesis/tubitak/form.md`) eşikler ve "Göndermeden önce" noktaları ekip ve danışmanla karara bağlanır; çalışma dili, platform etiketinin yeterliliği ve dönem kapsamı danışmanla konuşulur | Yok | `wiki/project/open-decisions.md` soru 1, 2, 4, 15, 17, 18, 22 |
-| 2 | **Karar hedefini kalıcı yapmak.** İnceleme kararı adayın kimliğine değil içeriğine bağlanır | Yok | Değişiklik C3. Yapılmazsa 3. ve 4. işteki insan emeği her yeniden çıkarımda sıfırlanır |
-| 3 | **İnsan altın standardı, küçük başlangıç.** İki kodlayıcı aynı hadisleri sistem çıktısını görmeden etiketler; kodlayıcılar arası karşılıklı F1 hesaplanır; 300 hadislik koşular bu referansa karşı yeniden puanlanır | Soru 11'deki atama; etiketleme kılavuzu üzerinde anlaşma | K-5'in ilk adımı; H1 ve L1 için mutlak sayı. Kit hazır: `giraffegraph-core/evaluation/annotation/` |
-| 4 | **İncelemesi yapılmış bir koşu.** İnceleme kuyruğundaki adaylar (şema-only koşulda 538, isnad-farkındalıklı koşulda 16) kör protokolle karara bağlanır; red oranı ve aday başına süre kaydedilir | 2. iş; 3. işteki atama | H3 için ilk veri; "doğrulanmış olgu başına uzman süresi" |
-| 5 | **Ravi kimliği.** Mention'lar bir otorite listesine bağlanır; yanlış birleşme oranı birincil ölçüttür | Soru 5 (otorite listesi ve izin) | K-2, H4. Taban çizgisi ölçüldü |
-| 6 | **Alan kuralları.** Kural kancası; muâsara, likâ, tabaka kuralları ihlali incelemeye yollar | 5. iş (doğum ve vefat yılları otorite verisinden gelir) | K-3 |
-| 7 | **Modeller ve tekrarlar.** En az bir açık model; koşul başına tekrar; `anthropic` tel biçiminin düzeltilmesi | Soru 10 ve 12 | K-4 |
-| 8 | **Şemanın genişlemesi.** Uzmanla birlikte varlık ve ilişki tipleri; kapsama ölçümü | Soru 6; alan uzmanının zamanı | K-1 |
-| 9 | **Soru-cevap katmanı.** Altın cevaplı soru kümesi; graf ile çıplak RAG karşılaştırması | Soru 18; 5. iş (yol ve ağ soruları kimlik ister) | CSE 491 kapsam ifadesi; L4 |
-| 10 | **Yayım hijyeni.** Lisans, site metni, veri yayın biçimi | Soru 14, 19, 20 | H-5 |
+## Uygulama sırası ve sahipleri
 
-2, 3 ve 10 numaralı işler birbirini beklemez ve farklı kişilerce aynı anda yürütülebilir.
+### 16–17 Aralık · Ekibin provası
+
+- **Efe** bir alıntıdan adın nasıl kontrol edildiğini, yanlış alarmı ve kaçan ismi anlatır. Puanlama komutlarını çalıştırır.
+- **Deniz** [inceleme ekranında](../../giraffegraph-core/frontend/src/modules/review/components/review-screen.tsx) kabul, ret, düzeltme, süre ve inceleyici kaydını gösterir. Uzman için [hazır soruları](../../giraffegraph-core/evaluation/annotation/expert/brief.md) derler.
+- **Alperen** [testi](../../giraffegraph-core/README.md#run-the-backend-tests) çalıştırır. Bir bağlantıyı iki yönde izler. Aynı iki adın farklı hadislerdeki aktarımlarını ve tekrarlanan yazma isteğini gösterir.
+- **Herkes** aynı örneği, yalnız kendi kısmını anlatmakla yetinmeden, baştan sona anlatır. Prova için kurgusal örnek veya geliştirme pilotu kullanılır. Etiketlenecek metinlerin model cevapları açılmaz.
+
+### 18 Aralık sonrası · Eş zamanlı iki iş
+
+**İnsan referansı (S4 → S3).** Kılavuzu uzmanlara incelet. Liste ve metin sürümünü sabitle. Pilot 50'yi kullanma. [Veri notundaki](../../data/README.md) pilot hariç tutma ve kaynak eşleştirme kurallarını kontrol et. Aynı numara farklı baskılarda aynı metni garanti etmez. Onaylanan metinlerden [build_sheet.py](../../giraffegraph-core/evaluation/annotation/build_sheet.py) ile iki ayrı kör kopya çıkar. Deniz ve Alperen ilk 10 metinde süreyi ölçüp kalan iş yükünü hesaplar, ardından 50'yi bağımsız tamamlar. Efe kuralları geliştirdiği için etiketlemez.
+
+- İki dosyayı [to_reference.py](../../giraffegraph-core/evaluation/annotation/to_reference.py) ile karşılaştır. Boş satır, eksik süre ve zincir ayraçlarını kontrol et. Tek kişinin çıktısını nihai referans sayma.
+- Uzmanlar anlaşmazlıkları ve uzlaşılanlardan rastgele 10 hadisi birbirlerinin cevaplarını görmeden inceler. Çoğunluk kararı alınır. Üç ayrı yanıtta öğe tartışmalı sayılır, ana puandan ayrılır. İki uzmanlı yedek planda da uzlaşılamayanlar ayrılır.
+- Uyum ve süreleri raporla. Nihai referansı dondur. Sistemi inceleyen kişi referansı üretmemiş olmalı. Efe bu rol için önerilir. Deniz panelin teknik kontrolünü yapabilir.
+
+**Teknik gösterim (S1–S2 → final).** Alperen sabit 100 girdi ve test çıktısını, Deniz ayrı bir örneğin panel işlem kaydını, Efe grafın kanıt denetimini hazırlar. Aynı önerilerin kontrol öncesini, sonrasını ve insan kararından sonraki hâlini koruyun. İstemi de değiştirirseniz farkın kontrolden mi istemden mi geldiğini bilemezsiniz. Aynı çalışmada bekleyen aday, kabul edilen aday ve gerçekten grafa yazılan olguyu ayrı sayın.
+
+### Finalden önce · Tekrar üretme ve anlatma
+
+1. S3 için katı ve gevşek ad eşleşmesinde kesinlik, duyarlılık, F1 ve hadis düzeyinde yeniden örneklemeyle %95 güven aralığı verin. Her kontrolün tek başına işaretlediği uyuşmazlıkları **aynı sayıda** öneriyi inceleyen güven sıralamasıyla karşılaştırın. Eşit skoru nasıl çözeceğinizi ölçümden önce yazın.
+2. Referans yetişmezse mevcut teknik testi, hazır etiketli ön çalışmayı ve toplanan gerçek verinin sayısını ayrı gösterin. S3 ve S4'ü eksik olarak raporlayın. Yeni teslim planı danışman onayı ister.
+3. S5'i temiz kopyadan tekrarlayın. Rapor, README, sunum, gösterim kaydı, veri ve model sürümleri, hata listesi, bireysel katkılar, yapay zekâ kullanım beyanı ve Proje II planını birlikte kontrol edin.
+
+### Proje II ve altı aylık araştırma
+
+Aşağıdaki aylar [form §3.1](../thesis/tubitak/form.md) iş paketleridir. Başlangıç ve destek kararı varsayılmaz.
+
+| Dönem | Çıktı |
+|---|---|
+| Ay 1–2 | İlk 50 ile kılavuzu sınama, kararları kalıcı hedefe bağlama. Dönem verisi ancak aynı protokol ve kaynak koşullarını sağlıyorsa sayılır. |
+| Ay 2–4 | 300 bağımsız etiketli hadis, karşılıklı F1 hedefi ≥ 0,85. Kural tabanı ve model, + şema, + kanıt koşulları. Model koşullarında en az biri açık ağırlıklı üç model, ikişer tekrar. H1 ve H2. |
+| Ay 3–5 | Seçilen tek çıktıda işaretli ve işaretsiz önerileri değerlendirme. Gerçek kimlik kararlarını ad, öğrenci + ad ve çelişkide daralan kapsamla tekrar oynatma. H3 ve H4. |
+| Ay 5–6 | Hata analizi, güven aralıkları ve yeniden üretme. Uygun lisanslarla yazılım, betik ve kendi etiketlerini paylaşma, bildiri gönderimi ve ön baskı hedefi. |
+
+Proje II'deki soru-cevap deneyi için önce kimliği ve bağlantıları doğrula. Sonra aynı sorularda yalnız metin kullanan sistemle grafı da kullanan sistemi, cevap ve gösterdikleri kaynağa göre karşılaştır. Bu iş TÜBİTAK deneylerinin dışında.
 
 ## Rules
 
-- MUST: bu sayfadaki sıra öneridir; onaylandığında `wiki/decisions/` altına ADR yazılır ve "öneri"
-  etiketi kalkar.
-- MUST: bir iş bittiğinde satırı "Bugün elde olan" tablosuna taşınır ve ilgili taahhüt satırı
-  `wiki/project/tubitak-commitments.md` içinde güncellenir. Biten iş sıra tablosunda bırakılmaz.
-- MUST: insan emeği isteyen iş (3, 4) kararın içerik adresli hedefi yazılmadan büyütülmez. Gerekçe:
-  karar aday kimliğine bağlıyken model ya da prompt değişince bütün kararlar yetim kalır
-  (`wiki/sources/claude-science-results/05_kod_degisiklik_listesi.md`, C3).
-- SHOULD: yeni bir iş eklenirken hangi taahhüdü ya da açık soruyu karşıladığı yazılır; karşılığı
-  olmayan iş eklenmez.
+- MUST — Önerideki hedef, yazılım testi ve insanlarla ölçülmüş sonuç ayrı raporlanır.
+- SHOULD — Yeni özelliğe başlamadan önce hangi kabul ölçütüne hizmet ettiğini veya hangi ek araştırma sorusunu sınadığını yazın.
 
 ## Source anchors
 
-- `wiki/architecture/workspace-map.md`, "Bilinen durum notları" — kodda duran değişiklikler, test sayıları
-- `wiki/evaluation/correctness-measurement.md`, "Ölçülmemiş olanlar" ve "Önkoşullar"
-- `wiki/sources/claude-science-results/06_6_aylik_is_plani.md` — iş paketleri, kritik yol, kapılar
-- `giraffegraph-core/evaluation/results/2026-10-12-sixbooks300/*/run_report.json:candidates_in_review` — inceleme kuyruğundaki aday sayıları
+- `wiki/thesis/proposal/proposal.md` §3, §5–§8 · `wiki/thesis/midterm/report.md` · `wiki/thesis/meeting/drafts/10_CSE491_Meeting5.pdf`
+- `wiki/thesis/tubitak/form.md` §1.2, §2.2–2.7, §3.1–3.2 · `data/README.md` A, B ve D
+- `giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py` · `giraffegraph-core/evaluation/review_signals.py`
 
 ## Verification checklist
 
-- [ ] "Bugün elde olan" tablosundaki test sayısı `cd giraffegraph-core/backend && uv run pytest -q` çıktısıyla aynı
-- [ ] Sıra tablosundaki her iş bir taahhüde ya da açık soruya bağlı
-- [ ] Biten hiçbir iş sıra tablosunda durmuyor
-- [ ] İnceleme kuyruğu sayıları koşu raporlarıyla aynı
+- [ ] Sunumdaki her sayı bir testten veya kayıtlı sonuçtan üretilebiliyor.
+- [ ] Gösterim ile etiketleme verileri ayrıldı, roller ve tarihler teyit edildi.
+- [ ] S1–S5 için raporda kanıt veya eksik gerekçesi var.
 
 ## Related docs
 
-- `wiki/project/tubitak-commitments.md`
-- `wiki/project/open-decisions.md`
-- `wiki/project/overview.md`
-- `wiki/evaluation/correctness-measurement.md`
-- `wiki/domains/hadith/isnad-pipeline.md`
+[Taahhütler](tubitak-commitments.md) · [Ölçüm](../evaluation/correctness-measurement.md) · [İsnad akışı](../domains/hadith/isnad-pipeline.md)
 
 ## Last updated
 
-2026-10-13
+2026-12-16

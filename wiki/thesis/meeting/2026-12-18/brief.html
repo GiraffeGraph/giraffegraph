@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GiraffeGraph · 18 Aralık 2026 | Danışman görüşmesi</title>
+<style>
+:root{--ink:#123c38;--green:#106553;--paper:#f8f6ed;--gold:#ffcb62;--muted:#45655e;--rust:#a13f24;--line:#bacbc2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,min(1.8vw,2.75vh),28px)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{margin:auto;max-width:75em;padding:0 6vw}
+header,nav,.row,.chain,.tabs,.label,footer{display:flex;align-items:center}
+header,nav,footer{justify-content:space-between;gap:1em}
+header{height:10vh;border-bottom:1px solid var(--line);font-size:.78em}
+.brand{font-weight:760;letter-spacing:-.04em;font-size:1.22em}
+.brand:before{content:"";display:inline-block;width:.54em;height:.54em;background:var(--gold);border:2px solid;border-radius:50%;margin-right:.46em}
+section{display:none;min-height:79vh;flex-direction:column;justify-content:center;padding:1.4em 0;gap:1.15em}
+section.active{display:flex}
+h1,h2,p,figure{margin:0}
+h1,h2,.big,.quote{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.043em;line-height:1.06}
+h1{font-size:3.6em;max-width:16em}
+h2{font-size:2.47em;max-width:21em}
+em{color:var(--green)}
+.label,small,.source,footer{font-size:.7em;color:var(--muted)}
+.label{font-weight:650;text-transform:uppercase;letter-spacing:.13em;gap:.7em}
+.label:before{content:"";display:inline-block;background:var(--green);height:2px;width:2.4em}
+p{max-width:48em}
+.lead{font-size:1.1em;max-width:39em}
+strong{font-weight:680}
+.panel{background:var(--ink);color:white;border-radius:.7em;padding:1.25em 1.6em}
+.panel b,.panel em{color:var(--gold)}
+.panel small{color:#d7ede3}
+.quote{font-size:1.47em;line-height:1.3}
+.chain{justify-content:center;padding:1.1em 0 .35em}
+.node{text-align:center;min-width:4em;padding:.4em .8em;border-radius:2em;border:1px solid #90b1a9;color:white}
+.edge{width:18%;position:relative;border-bottom:2px solid var(--gold);height:1px;margin:0 .4em}
+.edge:after{content:"";width:.4em;height:.4em;border-top:2px solid var(--gold);border-right:2px solid var(--gold);position:absolute;right:0;top:1px;transform:translateY(-50%) rotate(45deg)}
+.edge span{font-size:.59em;position:absolute;left:50%;top:-1.85em;transform:translateX(-50%);white-space:nowrap;color:#e3f2eb}
+.tabs{gap:.6em;flex-wrap:wrap}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:3em;padding:.52em 1.1em;font-size:.76em;font-weight:550}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],#next{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #b57512;outline-offset:3px}
+#lesson{min-height:2.85em}
+nav{min-height:10vh;border-top:1px solid var(--line)}
+#pager{font-size:.76em;font-variant-numeric:tabular-nums}
+.track{height:3px;flex:auto;background:#d6dfd5}
+#fill{display:block;height:100%;background:var(--green)}
+.row{align-items:stretch;gap:1.1em}
+.row>div{flex:1}
+.col{border-top:2px solid var(--green);padding-top:.72em;font-size:.92em}
+.col p{margin-top:.45em}
+.big{color:var(--green);font-size:3.3em;margin-bottom:.15em}
+
+.measure{display:grid;grid-template-columns:1fr 2fr 5em;gap:.72em;align-items:center;font-size:.95em}
+.bar{background:#dfE7dc;border-radius:.24em;height:1.28em;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green)}
+.bar.alt span{background:var(--rust)}
+.source{line-height:1.38}
+table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.35}
+td,th{border-top:1px solid var(--line);padding:.62em 0;text-align:left;vertical-align:top}
+th{width:22%;padding-right:1em}
+tr:last-child{border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85em}
+.grid div{padding:.72em 1em;background:#e4ece2;border-radius:.42em}
+.grid b{display:block;color:var(--green);font-size:.72em;margin-bottom:.45em}
+.grid .focus{background:var(--ink);color:white}
+.focus b{color:var(--gold)}
+mark{background:linear-gradient(transparent 65%,#ffde98 65%);color:inherit}
+.print{display:none}
+@media screen and (max-width:730px){
+main{padding:0 5vw}header{font-size:.72em;height:8vh}h1{font-size:2.63em}h2{font-size:2.08em}
+section{min-height:80svh;gap:.75em;padding:1em 0}.col{padding-top:.45em}.col p{margin-top:.15em}.row{flex-direction:column}.big{font-size:1.8em}
+.panel{padding:1em}.node{min-width:3.1em;padding:.45em .55em;font-size:.9em}
+.edge{width:15%}.edge span{font-size:.5em}.chain{padding-top:1.8em}
+.tabs{gap:.4em}.tabs button{padding:.56em .8em}.measure{grid-template-columns:1fr 1fr 3.7em;font-size:.83em}
+th{width:28%}.grid{grid-template-columns:1fr}.grid div{padding:.6em 1em}
+nav{position:sticky;bottom:0;background:var(--paper);min-height:10svh;gap:.65em}
+#print{display:none}}
+@media screen and (min-width:731px) and (max-aspect-ratio:6/5){
+section{min-height:78svh}h1{font-size:3.1em}h2{font-size:2em}}
+@page{size:13.3333in 7.5in;margin:0}
+@media print{
+body{font-size:21px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{padding:0 74px;max-width:none}
+header,nav,.tabs,#lesson{display:none}
+section{display:flex;height:7.49in;min-height:0;break-after:page;position:relative;padding:3em 0;gap:1.08em}
+section:last-of-type{break-after:auto}
+footer.print{display:flex;position:absolute;bottom:1.6em;width:100%;padding-top:.65em;border-top:1px solid var(--line)}
+p.print{display:block}
+}
+</style>
+<main>
+<header><div class="brand">GiraffeGraph</div><span>Grup 10 &nbsp; / &nbsp; CSE 491 &nbsp; / &nbsp; 18 Aralık 2026</span></header>
+
+<section class="active">
+<div class="label">Akdeniz Üniversitesi · Bilgisayar Mühendisliği</div>
+<h1>Kim, kimden aktardı?<br><em>Nereden biliyoruz?</em></h1>
+<p class="lead">Bir hadis metnindeki aktarım zincirini çıkarıyoruz. Graf üzerindeki her bağlantıdan kaynak cümleye ve kabul gerekçesine dönmek istiyoruz.</p>
+<p><strong>Araştırma sorumuz</strong> &nbsp; Modelin önerilerini kontrol etmek ve bir insana inceletmek hangi hataları azaltıyor?</p>
+<p class="source">Yahya Efe Kuruçay &nbsp; · &nbsp; Deniz Büyükşahin &nbsp; · &nbsp; Alperen Ulukaya<br>Danışman &nbsp; Arş. Gör. Dr. Taha Yiğit Alkan</p>
+</section>
+
+<section>
+<div class="label">Örnek · Temsilî Türkçe anlatım</div>
+<h2>Bir ismi atlayınca <em>bağ değişir.</em></h2>
+<div class="panel">
+<div class="quote">“Ali, Veli’den duydu. Veli de Hasan’dan duydu.”</div>
+<div class="chain"><div class="node">Ali</div><div class="edge"><span>kimden?</span></div><div id="middle" class="node">Veli</div><div id="edge" class="edge"><span>kimden?</span></div><div class="node">Hasan</div></div>
+</div>
+<div class="tabs" role="group" aria-label="Modelin cevabını değiştir">
+<button aria-pressed="true">Tam zincir</button><button aria-pressed="false">Soyadı ekle</button><button aria-pressed="false">Veli’yi atla</button>
+</div>
+<p id="lesson" aria-live="polite">Aktarım zincirine isnad, aktaran kişiye ravi diyoruz. Ok, kişinin sözü kimden duyduğunu gösteriyor. Gerçek girdiler Arapça.</p>
+<p class="print">“Veli Yılmaz” yazılırsa soyadını alıntıda bulamayız. Veli atlanırsa Ali ve Hasan metinde geçtiği hâlde aralarındaki doğrudan bağ yanlıştır.</p>
+<p class="source">Metin çıkarımı ile tarihî kimlik tespiti farklı sorulardır. Hadisin sahihliğini değerlendirmiyoruz.</p>
+</section>
+
+<section>
+<div class="label">Motor · Tek bir önerinin yolu</div>
+<h2>“Yılmaz” soyadı nereden geldi?</h2>
+<table>
+<tr><th>1 &nbsp; Kaynak</th><td>Metinde “Veli” yazıyor. Model “Veli Yılmaz” adını öneriyor.</td></tr>
+<tr><th>2 &nbsp; Kontrol</th><td>Ravi, izinli bir tür. Alıntı metinde var. Ama <mark>önerilen adın tamamı alıntıda yok.</mark></td></tr>
+<tr><th>3 &nbsp; İnceleme</th><td>Bir kişi öneriyi kabul edebilir, reddedebilir veya “Veli” diye düzeltebilir. Kararı, kim verdiğini ve süreyi kaydediyoruz.</td></tr>
+<tr><th>4 &nbsp; Kayıt</th><td>Açık inceleme kaldığı sürece o çalışma grafa yazılamaz. Zincir ekranında alıntı ve kabul gerekçesi birlikte görünür.</td></tr>
+</table>
+<p class="source">Kontrollerden geçen öneriler otomatik kabul edilebilir. PostgreSQL çalışma ve karar kayıtlarını, Neo4j grafı tutar. Örnek, motorun davranışını sadeleştirerek anlatır.</p>
+</section>
+
+<section>
+<div class="label">Prototip · 16 Aralık 2026 teknik testi</div>
+<h2>Yazdığımız grafı <em>geri okuduk.</em></h2>
+<div class="row">
+<div class="col"><div class="big">100</div><strong>hadis</strong><p>Altı kitaptan metinleri panelden yükledik. Yüzü de işlendi.</p></div>
+<div class="col"><div class="big">402</div><strong>ad düğümü</strong><p>Grafın döndürdüğü adları zincir görünümüyle karşılaştırdık.</p></div>
+<div class="col"><div class="big">426</div><strong>aktarım bağlantısı</strong><p>Yönü, sırayı, özgün alıntıyı ve otomatik kabulü kontrol ettik.</p></div>
+</div>
+<div class="panel">Bu test, kaydın izlenebildiğini gösteriyor. İsimlerin doğru ve eksiksiz çıkarıldığını ölçmek için bağımsız cevap anahtarı gerekiyor.</div>
+<p class="source">Kural tabanlı ayrıştırıcı · PostgreSQL 16 ve Neo4j 5 · 526 ad kaydı, 402 düğümde toplandı. Gerçek kişi sayısı, model başarısı ve insan katkısı bu testle ölçülmedi.</p>
+</section>
+
+<section>
+<div class="label">Ön çalışma · 300 hadis · Yalnız şema yapısını alan model</div>
+<h2>155 öneriye bakabileceksek<br><em>hangilerini seçelim?</em></h2>
+<p>1.688 ad önerisinin 145’i İfta platformunun etiketleriyle eşleşmedi. İki yöntemle de aynı sayıda öneri seçtik. Kaç uyuşmazlığa ulaştık?</p>
+<div class="measure">
+<strong>Adı alıntıda ara</strong><div class="bar"><span style="width:84.14%"></span></div><strong>122</strong>
+<strong>Düşük güveni seç</strong><div class="bar alt"><span style="width:34.48%"></span></div><strong>16–50</strong>
+</div>
+<p>Güven puanları eşit olabiliyor. En elverişli sıralamada bile en fazla 50 uyuşmazlık buluyoruz. Alıntı kontrolü ise 33 eşleşen adı da işaretledi.</p>
+<p class="source">Çubuklar 145 uyuşmazlık içindeki sayıları gösterir. Güven için üst sınır çizilmiştir. Yazım farkı da uyuşmazlık yaratabilir. M2 gevşek ad eşleşmesi, 12 Ekim kayıtlarının 16 Aralık analizi.</p>
+</section>
+
+<section>
+<div class="label">Keşif deneyi · İsnad ipuçlarını alan model · Tüm metin</div>
+<h2>Model bir ismi <em>hiç yazmazsa?</em></h2>
+<p>300 hadisin 294’ü incelemesiz grafa yazıldı. Bunların <strong>87’sinde</strong> İfta listesindeki en az bir ad eksikti. Kural tabanlı ayrıştırıcının bulduğu bir adı modelde göremezsek hadisi işaretledik.</p>
+<div class="grid">
+<div class="focus"><b>UYARI VERİLEN 88 HADİS</b>64’ünde eksik ad vardı.</div>
+<div><b>FAZLADAN İNCELEME</b>24’ünde eksik ad yoktu.</div>
+<div><b>UYARI VERİLMEYEN 206 HADİS</b>23’ünde eksik ad vardı.</div>
+<div><b>İŞARETLENMEYEN DİĞER KAYITLAR</b>183’ünde eksik ad yoktu.</div>
+</div>
+<p>88 hadisi rastgele seçsek ortalama <strong>26</strong> eksik liste beklerdik. Uyarıyla <strong>64</strong> bulduk. İnsan etiketleriyle tekrarlayıp inceleme süresini de ölçelim.</p>
+<p class="source">16 Aralık · M2 · Birim hadis. Rastgele seçim için beklenen sayı 88 × 87 / 294. Uyarı hangi adın eksik olduğunu kanıtlamıyor. İnsan doğrulaması yapılmadı.</p>
+</section>
+
+<section>
+<div class="label">Finale kadar · CSE 491</div>
+<h2><em>50 metni</em> nasıl değerlendirelim?</h2>
+<table>
+<tr><th>Örneklem</th><td>Geliştirmede kullanılan 50 pilot metni ayırıp uzmanlarla kılavuzu ve yeni listeyi kesinleştirelim.</td></tr>
+<tr><th>Deniz + Alperen</th><td>Modelin ve birbirlerinin cevaplarını görmeden aynı 50 hadisi etiketlesinler. Harcanan süreyi ve uyumu ölçelim.</td></tr>
+<tr><th>Üç uzman</th><td>Anlaşmazlıkları ve uzlaşılanlardan rastgele 10 hadisi bağımsız incelesinler. Çözülemeyenleri ayrıca raporlayalım.</td></tr>
+<tr><th>Efe</th><td>Referansı üretmediği kayıtlarda incelemeyi yapsın. Aynı metinlerde dört yöntemi karşılaştıralım.</td></tr>
+</table>
+<p class="source">Önerilen iş bölümü · Dört yöntem, kural tabanı, ham model, kontroller eklenmiş model ve insan incelemesi eklenmiş modeldir. Katı ve gevşek eşleşmede kesinlik, duyarlılık ve F1 raporlanacak.</p>
+</section>
+
+<section>
+<div class="label">Yol haritası · Birbirini tamamlayan üç çalışma</div>
+<h2>Hangi sayı <em>neyi kanıtlıyor?</em></h2>
+<table>
+<tr><th>100 hadis<br>Teknik prova</th><td><strong>Yazılım işliyor mu?</strong> Panelden grafa kadar çalıştırdık. Aynı metinlerle tekrar gösterilebilir. Sırada insan kararını da örnekle göstermek var.</td></tr>
+<tr><th>50 hadis<br>Dönem hedefi</th><td><strong>Çıkarım ne kadar doğru?</strong> Bağımsız insan etiketleri ve uzman kararları gerekiyor. Önce ilk 10 kayıtta süreyi ölçelim.</td></tr>
+<tr><th>300 hadis<br>Araştırma</th><td><strong>Sonuç başka modellerde de geçerli mi?</strong> Hazır etiketlerle ön çalışma var. İnsan etiketleri, üç model, ikişer tekrar ve gerçek kimlik kararları planlanıyor.</td></tr>
+</table>
+<p class="source">Final için iki destek çalışmasının da hesabını temiz kopyada tekrarladık. Ravi kimliği benzetimi ve arşivlenmiş kod soruları, kararları saklamanın neden önemli olabileceğini araştırıyor.</p>
+</section>
+
+<section>
+<div class="label">18 Aralık · Danışmanla netleştirilecekler</div>
+<h2>Bugün hangi kararları alalım?</h2>
+<table>
+<tr><th>Gösterim</th><td>100 hadislik panel provası ve ayrıca bir örnekte dil modeliyle insan incelemesini göstermemiz yeterli mi?</td></tr>
+<tr><th>Veri</th><td>Hangi kaynak sürümünden 50 metin seçelim? Altı kitaptan seçilen 300’lük kümeyle ortak örnek kullanabilir miyiz?</td></tr>
+<tr><th>Uzmanlar</th><td>Kılavuzu kimler, hangi tarihte inceleyebilir? Üçüncü uzman yetişmezse iki uzmanlı yedek planı uygulayalım mı?</td></tr>
+<tr><th>Teslim</th><td>Rapor ve demo için son gün nedir? Eksik isim uyarısını ek deney olarak sunalım mı?</td></tr>
+</table>
+<p class="source">Sonraki aşamada 300 insan etiketli hadis, üç model, ikişer tekrar ve kimlik kararlarının yeniden kullanımı hedefleniyor. Graf üzerinden soru-cevap Proje II kapsamında.</p>
+</section>
+
+<section>
+<div class="label">Ek · Kanıtları nereden kontrol ederiz?</div>
+<h2>Kaynaklar ve <em>deney kayıtları</em></h2>
+<table>
+<tr><th>Kapsam</th><td><a href="https://giraffegraph.com/downloads/project-proposal.pdf">Proje önerisi §3–§8</a> · <a href="https://giraffegraph.com/downloads/midterm-report-2026-11-08-7fe35d5178.pdf">Ara rapor</a> · <a href="https://giraffegraph.com/downloads/meeting-5-2026-11-27-cfa6f98ad5.pdf">5. toplantı formu</a></td></tr>
+<tr><th>Teknik test</th><td><a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py">100 hadislik test</a> · <a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/giraffegraph-core/evaluation/results/2026-12-16-panel/extra-tables-isnad.json">Panel provası</a></td></tr>
+<tr><th>Analiz</th><td><a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/wiki/evaluation/engine-experiments.md">Deneylerin tasarımı</a> · <a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/giraffegraph-core/evaluation/review_signals.py">Hesaplama</a> · <a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/giraffegraph-core/evaluation/results/2026-12-16-review-signals/extra-tables-ifta.json">Sonuçlar</a></td></tr>
+<tr><th>Plan</th><td><a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/wiki/project/roadmap.md">S1–S5 ve iş bölümü</a> · <a href="https://github.com/GiraffeGraph/giraffegraph/blob/main/wiki/thesis/tubitak/form.md">TÜBİTAK araştırma planı §2.7 ve §3.1</a></td></tr>
+</table>
+<p class="source">İnceleme analizi tek modelin kayıtlı çıktılarıyla yapıldı. Bu sunum 18 Aralık görüşmesi için hazırlıktır. Bağlantıların açılması internet gerektirir.</p>
+</section>
+
+<nav aria-label="Sayfalar">
+<button id="back">← Geri</button><span id="pager" aria-live="polite"></span><div class="track"><span id="fill"></span></div>
+<button id="print">Yazdır</button><button id="next">İleri →</button>
+</nav>
+</main>
+<script>
+const pages = [...document.querySelectorAll("section")];
+const get = id => document.getElementById(id);
+let index = 0;
+pages.forEach((page, i) => {
+  const footer = document.createElement("footer");
+  footer.className = "print";
+  footer.innerHTML = "<strong>GiraffeGraph &nbsp; / &nbsp; CSE 491</strong> <span>18 Aralık 2026 &nbsp; · &nbsp; " + (i+1) + " / " + pages.length + "</span>";
+  page.append(footer);
+});
+function show(i) {
+  index = Math.min(Math.max(0,i),pages.length-1);
+  pages.forEach((page,j) => page.classList.toggle("active",index===j));
+  get("back").disabled = index===0;
+  get("next").textContent = index===pages.length-1 ? "Başa dön" : "İleri →";
+  get("pager").textContent = (index+1) + " / " + pages.length;
+  get("fill").style.width = (index+1)/pages.length*100+"%";
+  window.scrollTo(0,0);
+}
+get("back").onclick = () => show(index-1);
+get("next").onclick = () => show((index+1)%pages.length);
+get("print").onclick = () => window.print();
+document.addEventListener("keydown",event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key==="ArrowRight") show(index+1);
+  if (event.key==="ArrowLeft") show(index-1);
+});
+const lessons = [
+  get("lesson").textContent,
+  "“Yılmaz” alıntıda geçmiyor. Kontrol bunu incelemeye ayırır. Kişinin soyadı doğru olsa bile bu kaynak onu doğrulamıyor.",
+  "İki ad da kaynakta var. Ama Ali’nin doğrudan Hasan’dan duyduğunu söylemek aradaki Veli’yi siliyor. Ad kontrolü tek başına bu hatayı göremez."
+];
+const tabs = [...document.querySelectorAll(".tabs button")];
+function example(i) {
+  tabs.forEach((button,j) => button.setAttribute("aria-pressed",String(i===j)));
+  get("middle").textContent = i===1 ? "Veli Yılmaz" : "Veli";
+  get("middle").hidden = get("edge").hidden = i===2;
+  get("lesson").textContent = lessons[i];
+}
+tabs.forEach((button,i) => button.onclick = () => example(i));
+window.addEventListener("beforeprint",() => example(0));
+show(0);
+</script>
+</html>

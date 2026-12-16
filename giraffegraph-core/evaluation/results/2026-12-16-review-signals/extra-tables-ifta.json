@@ -1,0 +1,68 @@
+{
+  "llm_schema_whole": {
+    "mentions_m2": {
+      "proposed": 1688,
+      "unmatched": 145,
+      "review_budget": 155,
+      "unmatched_by_value_check": 122,
+      "unmatched_by_low_confidence_min_max": [
+        16,
+        50
+      ]
+    },
+    "hadiths_m2": {
+      "committed": 190,
+      "exact_ordered_lists": 127,
+      "missing_reference_mention": 54,
+      "flagged": 50,
+      "flagged_and_missing": 36,
+      "expected_missing_if_uniform_sample": 14.210526315789474,
+      "flagged_without_missing": 14,
+      "unflagged_and_missing": 18
+    }
+  },
+  "llm_isnad_whole": {
+    "mentions_m2": {
+      "proposed": 1639,
+      "unmatched": 5,
+      "review_budget": 3,
+      "unmatched_by_value_check": 3,
+      "unmatched_by_low_confidence_min_max": [
+        0,
+        0
+      ]
+    },
+    "hadiths_m2": {
+      "committed": 294,
+      "exact_ordered_lists": 205,
+      "missing_reference_mention": 87,
+      "flagged": 88,
+      "flagged_and_missing": 64,
+      "expected_missing_if_uniform_sample": 26.040816326530614,
+      "flagged_without_missing": 24,
+      "unflagged_and_missing": 23
+    }
+  },
+  "llm_isnad_chain": {
+    "mentions_m2": {
+      "proposed": 1608,
+      "unmatched": 3,
+      "review_budget": 0,
+      "unmatched_by_value_check": 0,
+      "unmatched_by_low_confidence_min_max": [
+        0,
+        0
+      ]
+    },
+    "hadiths_m2": {
+      "committed": 295,
+      "exact_ordered_lists": 193,
+      "missing_reference_mention": 100,
+      "flagged": 91,
+      "flagged_and_missing": 67,
+      "expected_missing_if_uniform_sample": 30.847457627118644,
+      "flagged_without_missing": 24,
+      "unflagged_and_missing": 33
+    }
+  }
+}

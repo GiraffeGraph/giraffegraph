@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -7,7 +9,7 @@ from sqlalchemy import text
 from app.bootstrap.container import get_container
 from app.domain.graph_commit.entities import CanonicalCommitBundle
 from app.domain.shared.enums import CandidateStatus
-from app.domain.shared.resolution import build_relation_identity_key
+from app.domain.shared.resolution import build_relation_identity_key, normalize_text
 from app.infrastructure.persistence.neo4j.database import get_neo4j_driver
 from app.infrastructure.persistence.neo4j.repositories import Neo4jCanonicalGraphRepository
 from app.infrastructure.persistence.postgres.database import get_postgres_engine
@@ -511,3 +513,68 @@ def test_commit_creates_the_lookup_indexes_its_merges_rely_on(real_db_client: Te
     )
     assert plan is not None
     assert "NodeIndexSeek" in str(plan)
+
+
+def test_hundred_hadiths_from_api_to_graph_and_back(real_db_client: TestClient) -> None:
+    client = real_db_client
+    project_id, schema_id = _create_isnad_project(client)
+    corpus = Path(__file__).resolve().parents[4] / "data/eval/sixbooks-fresh/hadiths.json"
+    # Spread the integration sample across all six books without reading any labels.
+    sample = json.loads(corpus.read_text(encoding="utf-8"))[::3]
+    assert len(sample) == 100
+    assert len({row["coll"] for row in sample}) == 6
+    expected_nodes = set()
+    expected_links = []
+    for row in sample:
+        ref = f"{row['coll']}:{row['num']}"
+        run = _commit_hadith(
+            client, project_id=project_id, schema_id=schema_id, hadith=(ref, row["raw"])
+        )
+        view = client.get(
+            f"/api/projects/{project_id}/chains/hadith", params={"hadith_ref": ref}
+        ).json()
+        assert view["committed"] and view["runs"][0]["run_id"] == run["run_id"]
+        assert view["source_unit"]["raw_content"] == row["raw"]
+        facts = list(view["narrators"])
+        assert facts, ref
+        expected_nodes.update(normalize_text(node["name"]) for node in facts)
+        for chain in view["chains"]:
+            for link in chain["links"]:
+                facts.append(link)
+                expected_links.append(
+                    (
+                        ref,
+                        chain["chain_no"],
+                        link["position"],
+                        normalize_text(link["from_narrator"]),
+                        normalize_text(link["to_narrator"]),
+                    )
+                )
+        for fact in facts:
+            assert fact["acceptance"]["policy"] == "auto_validated", ref
+            assert any(
+                e["quote"]
+                and e["quote"] == row["raw"][e["source_start_offset"] : e["source_end_offset"]]
+                for e in fact["evidence"]
+            ), ref
+
+    counts = _graph_counts(project_id)
+    assert counts["graph_deltas"] == counts["source_units"] == 100
+    assert counts["canonical_nodes"] == len(expected_nodes) > 0
+    assert counts["canonical_edges"] == counts["relation_evidence"] == len(expected_links) > 0
+    nodes = _graph_rows(
+        "MATCH (n:CanonicalNode {project_id: $project_id}) RETURN n.name AS name",
+        project_id=project_id,
+    )
+    assert {normalize_text(n["name"]) for n in nodes} == expected_nodes
+    edges = _graph_rows(
+        "MATCH (a:CanonicalNode {project_id: $project_id})-[r:NARRATED_FROM]->(b:CanonicalNode) "
+        "RETURN r.hadith_ref AS ref, r.chain_no AS chain, r.position AS pos, "
+        "a.name AS student, b.name AS teacher",
+        project_id=project_id,
+    )
+    assert sorted(
+        (e["ref"], e["chain"], e["pos"], normalize_text(e["student"]), normalize_text(e["teacher"]))
+        for e in edges
+    ) == sorted(expected_links)
+    print(counts)

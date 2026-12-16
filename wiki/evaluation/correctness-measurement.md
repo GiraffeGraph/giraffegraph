@@ -42,7 +42,7 @@ meal yanlış mütercime atfedilmiş ve ASCII'ye bozulmuştu, 6236 embedding boz
 | **Deterministik kontrol** | ~0 | Verinin %100'ü | "Kesin hatalı" ya da "kuralla çelişiyor". Doğruluğu kanıtlamaz, hatayı yakalar |
 | **Gümüş standart** (Sanadset `<NAR>`) | Düşük | Büyük n | İki sistemden hangisinin daha iyi olduğu. Mutlak doğruluk değil |
 | **Platform etiketi** (İfta) | Düşük | Altı kitap | Bir etiket kümesiyle uyum ve sistemler arası fark. İnsan altın standardı değil; mutlak doğruluk değil |
-| **İnsan altın standardı** | Yüksek | 350–500 hadis | Mutlak P / R. Kodlayıcılar arası uyumla birlikte raporlanır |
+| **İnsan altın standardı** | Yüksek | CSE 491 için 50, TÜBİTAK için 300 hadis hedefi (form §2.7) | İnsan referansına göre P / R. Kodlayıcılar arası uyumla birlikte raporlanır |
 | **Örneklemli denetim** | Orta | Rastgele tabakalı örnek | Tüm korpus için güven aralıklı doğruluk tahmini |
 
 Sanadset `<NAR>` etiketleri düzenli ifade ve metin eşleme ile üretilmiştir; veri makalesi doğruluk
@@ -53,9 +53,9 @@ kimlik numarası taşır. Veri 2026-10-12'de indirildi ve 300 hadislik bir test 
 (`data/README.md`, `data/eval/sixbooks-fresh/`). Etiketler platformun işaretlemesidir ve üçüncü bir kişi
 tarafından yeniden yapılandırılmıştır; insan çift kodlamalı altın standart değildir ve kaynak kodlayıcılar
 arası uyum raporlamaz. Gümüş standart ile insan altın standardı arasında bir basamaktır: L1 ve L2 için
-hazır referans sağlar, kör protokolün ve K-5 uyum taahhüdünün yerini tutmaz. AR-Sanad 280K test kümesi
-(altı kitaptan 27.056 sened, ravi kimlikleriyle) `data/eval/ar-sanad-identity/` altında hazırdır; üzerinde
-ölçüm yapılmadı. Lisans beyanları: `related-work.md`, "Hazır referans veri adayları".
+hazır referans sağlar, kör protokolün ve Hedef 1 uyum taahhüdünün yerini tutmaz. AR-Sanad 280K test kümesi
+(altı kitaptan 27.056 sened, ravi kimlikleriyle) `data/eval/ar-sanad-identity/` altında hazırdır; kimlik kararlarının
+[benzetiminde](decision-ledger-experiments.md) kullanıldı. Lisans beyanları: `related-work.md`, "Hazır referans veri adayları".
 
 Altın standardın kendisi de ölçülür: katman (a) için kodlayıcılar arası karşılıklı F1, katman (b) için
 sabit aday kümesinde Cohen's κ. Kör protokol şarttır: altın standardı üreten kişi sistem çıktısını
@@ -194,6 +194,10 @@ Pilot dosyası notu: `wiki/sources/claude-science-results/pilot_sample.json` iç
 üretilir; dosyadaki hâliyle puanlanırsa 0,595 çıkar. Gevşek F1 iki durumda da 0,879'dur
 (`giraffegraph-core/evaluation/tests/test_scorer.py`, 2026-10-12).
 
+### İnceleme ve kapsam — 2026-12-16
+
+[İnceleme kuyruğu analizi](engine-experiments.md) aynı sayıda ad önerisinde güven sıralaması ile kanıt kontrolünü karşılaştırır (L3). Ayrıca hazır İfta etiketlerine göre eksik isim içeren hadisleri işaretlemeyi sınar (L1, M2). [100 hadislik gerçek veritabanı testi](../project/roadmap.md) graf ve kanıt kaydının tutarlılığını denetler. Üçü de insan incelemesinin etkisinden ayrı ölçümlerdir.
+
 ## Ölçülmemiş olanlar
 
 - İnsan altın standardı ve kodlayıcılar arası uyum (L1 mutlak değerleri)
@@ -208,13 +212,13 @@ Pilot dosyası notu: `wiki/sources/claude-science-results/pilot_sample.json` iç
 - L4'ün tamamı: soru kümesi, graf vs RAG karşılaştırması
 - L0: Sanadset ile kaynak derlemeler arasındaki fark oranı
 
-## Önkoşullar (bunlar olmadan ölçüm yapılamaz)
+## Ölçüm başına önkoşullar
 
 | Önkoşul | Neden | Kaynak |
 |---|---|---|
-| Dil kararı: Arapça birincil mi | Altın standardın hangi metinden üretileceğini belirler | `wiki/sources/claude-science-results/03_revize_deney_protokolu.md` §1 |
-| Etiketleme kılavuzu + iki kodlayıcı + kör atama tablosu | Altın standardın güvenilirliği | aynı belge §5 |
-| İçerik-adresli karar hedefi (C3) | İnsan kararı aday UUID'sine bağlı kalırsa her yeniden çıkarımda etiketleme emeği sıfırlanır | `wiki/sources/claude-science-results/05_kod_degisiklik_listesi.md` C3 |
+| Arapça kaynak ve örneklem | Geliştirme pilotu final testi için kullanılmaz | `data/README.md` D, `wiki/thesis/tubitak/form.md` §2.2 |
+| Etiketleme kılavuzu + iki kodlayıcı + kör atama tablosu | Altın standardın güvenilirliği | `wiki/thesis/proposal/proposal.md` §6 |
+| İçerik-adresli karar hedefi (C3) | Kimlik kararının yeniden çıkarımda taşınması için gerekir. Bağımsız metin etiketlemesi bu işi beklemez | `wiki/sources/claude-science-results/05_kod_degisiklik_listesi.md` C3 |
 | Hadis-kapsamlı kenar anahtarı (C5) | Aynı çiftin farklı hadislerdeki aktarımları tek kenara çöker; zincir düzeyi metrik ölçülemez | aynı belge C5, `giraffegraph-core/backend/src/app/infrastructure/persistence/neo4j/repositories.py` |
 | Ravi otorite listesi ve lisansı | L2'nin referansı. Adaylar: İfta ravi profilleri (20.957), AR-Sanad ravi tablosu (18.298). İkisi de 2026-10-12'de indirildi; lisans beyanları kayıtlı, kaynaklardan alınmış yazılı izin kayıtlı değil | `wiki/sources/claude-science-results/03_revize_deney_protokolu.md` §1.3, `wiki/evaluation/related-work.md`, `data/README.md` |
 | L4 soru kümesi (yapısal / yol-ağ / karar) | Graf katmanının RAG'a üstünlüğünün tek testi | aynı belge §3.3 |
@@ -278,4 +282,4 @@ aynı yöntemle uygulanır.
 
 ## Last updated
 
-2026-10-12
+2026-12-16

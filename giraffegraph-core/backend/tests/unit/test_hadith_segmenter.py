@@ -8,14 +8,12 @@ import pytest
 from app.domain.hadith.normalization import normalize_arabic
 from app.domain.hadith.segmenter import SegmentedHadith, segment_isnad
 
-PILOT_SAMPLE_PATH = Path(
-    "/Users/efe/projects/GiraffeGraph/wiki/sources/claude-science-results/pilot_sample.json"
+PILOT_SAMPLE_PATH = (
+    Path(__file__).resolve().parents[4] / "wiki/sources/claude-science-results/pilot_sample.json"
 )
 
 
 def _load_pilot_sample() -> list[dict[str, Any]]:
-    if not PILOT_SAMPLE_PATH.exists():
-        pytest.skip(f"pilot sample not found: {PILOT_SAMPLE_PATH}")
     records: list[dict[str, Any]] = json.loads(PILOT_SAMPLE_PATH.read_text(encoding="utf-8"))
     return records
 
