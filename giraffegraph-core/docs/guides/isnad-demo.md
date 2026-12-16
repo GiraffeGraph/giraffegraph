@@ -213,7 +213,9 @@ curl -s -G "$API/api/projects/$PROJECT_ID/chains/hadith" --data-urlencode "hadit
   `to_narrator`.
 - `start_offset` and `end_offset` are the stored offsets inside the segment. `source_start_offset`
   and `source_end_offset` locate the quote in `raw_content`; they are `null` when the quote cannot
-  be located. Offsets count Unicode code points.
+  be located. Offsets count Unicode code points. When literal lookup fails, a single NFC-equivalent
+  match is accepted only if both lengths are preserved and the original slice normalises to the
+  same quote. Arabic combining marks may be ordered differently in the stored quote and the source.
 - `acceptance.kind` is `human` (with `action`, `reviewer_id`, `decided_at`) or `policy` (with
   `policy` and `rule_code`).
 - `narrators` lists every committed narrator of the hadith in text order, including one that is in

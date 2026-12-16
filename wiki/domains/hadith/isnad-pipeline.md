@@ -47,6 +47,10 @@ hadis metni ──► isnad bölütleme ──► zincir başına çağrı ─�
   Sırası ortak bağlantılar varsa panel her oku kendi alıntısı ve kabul kaydıyla ayrı gösterir.
   Kimin kimden aktardığı `links` alanından okunur. `narrators` listesinin yan yana iki elemanından
   bağlantı türetmek, örnekte B → A gibi kayıtsız bir bağ üretebilir.
+- Okuma sırasında alıntı için kayıtlı konum ve birebir arama yeterli olmazsa Unicode NFC ile
+  tek bir eşleşme aranır. Metin ve alıntı uzunlukları korunmalı, ham metin dilimi de NFC ile
+  alıntıya eşit olmalıdır. Böylece hareke ve şeddenin kodlama sırası değişse bile kaynak konumu
+  bulunabilir. Hareke silinmez. Alıntı, ham metin ve kabul kararı değiştirilmez.
 
 ## İsnad şablonu
 
@@ -145,8 +149,8 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 
 | Ne | Durum | Kaynak |
 |---|---|---|
-| Bellek içi depoyla testler | 16 Aralık 2026'da 274 test geçti. Gerçek veritabanı isteyen 13 test atlandı. | `giraffegraph-core/backend/tests/` |
-| Gerçek veritabanı | Aynı tarihte PostgreSQL 16 ve Neo4j 5 ile 287 testin tamamı geçti. Yüz hadislik turda okunabilen bağlantılar grafla karşılaştırılır. | [Çalıştırma](../../../giraffegraph-core/README.md#run-the-backend-tests) · `giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py` |
+| Bellek içi depoyla testler | 16 Aralık 2026'da 278 test geçti. Gerçek veritabanı isteyen 13 test atlandı. | `giraffegraph-core/backend/tests/` |
+| Gerçek veritabanı | Aynı tarihte PostgreSQL 16 ve Neo4j 5 ile 291 testin tamamı geçti. Yüz hadislik turda okunabilen bağlantılar grafla karşılaştırılır. | [Çalıştırma](../../../giraffegraph-core/README.md#run-the-backend-tests) · `giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py` |
 | Gerçek LLM | `anthropic` sağlayıcısıyla Claude Haiku 5.5 (effort `low`) 300 hadiste üç koşulda koşuldu (2026-10-12) | `giraffegraph-core/evaluation/results/2026-10-12-sixbooks300/`, `wiki/evaluation/engine-experiments.md` |
 | İnsan incelemesi | Hiçbir koşuda inceleme kararı verilmedi | aynı |
 
@@ -198,6 +202,7 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 
 ## Verification checklist
 
+- [ ] `tests/unit/test_chain_evidence.py` eşdeğer hareke dizisini bulur, belirsiz NFC eşleşmesini işaretlemez.
 - [ ] `test_links_sharing_a_position_keep_both_teachers_and_their_own_evidence` iki koşudan sonra iki hocanın da birer kez ve kendi alıntılarıyla döndüğünü doğruluyor
 
 - [ ] `cd giraffegraph-core/backend && uv run pytest -q` geçiyor ve sayılar "Doğrulama durumu" tablosuyla aynı

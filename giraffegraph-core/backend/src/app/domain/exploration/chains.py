@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime
+from unicodedata import normalize
 
 from app.domain.extraction.entities import EvidenceRef
 from app.domain.ingestion.entities import Segment
@@ -155,6 +156,17 @@ def _span_in_segment(evidence_ref: EvidenceRef, segment_text: str) -> tuple[int,
         found = segment_text.find(quote)
         if found >= 0:
             return found, found + len(quote)
+        # Arabic vowel marks and shadda can be canonically reordered. Keep the
+        # original offsets only for one unambiguous, length-preserving match.
+        text = normalize("NFC", segment_text)
+        target = normalize("NFC", quote)
+        if len(text) != len(segment_text) or len(target) != len(quote):
+            return None
+        found = text.find(target)
+        if found >= 0 and text.find(target, found + 1) == -1:
+            end = found + len(quote)
+            if normalize("NFC", segment_text[found:end]) == target:
+                return found, end
     return None
 
 
