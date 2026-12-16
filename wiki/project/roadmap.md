@@ -14,14 +14,14 @@ CSE 491 kabul ölçütleri [önerinin §3 bölümünden](../thesis/proposal/prop
 
 ## Cuma günü söyleyeceğimiz şey
 
-> Hocam, bir hadiste kimin kimden aktardığını graf üzerinde gösteriyoruz. Her bağlantıdan kaynak cümleye ve kabul gerekçesine dönebiliyoruz. Yüz hadisle teknik akışı sınadık. Asıl araştırma sorumuz, kontroller ve insan incelemesi eklenince hangi hataların azaldığı. Özellikle modelin hiç yazmadığı isimleri normal kontroller göremiyor. Bunu işaretlemek için küçük bir deney yaptık. Şimdi elli hadiste bağımsız insan etiketleriyle sonuçları sınamak istiyoruz.
+> Hocam, bir hadiste kimin kimden aktardığını gösteriyoruz. Her bağlantıdan alıntıya ve kabul gerekçesine dönebiliyoruz. Yüz hadisle teknik akışı sınadık. Arşivde altı adı da doğru sırada bulup bir bağlantıyı kaçırdığımız bir örnek var. Şimdi elli yeni metinde kontrollerin ve insan incelemesinin hangi hataları azalttığını ölçmek istiyoruz. Dallanan örneklerde bağlantıları da ayrıca işaretlemeyi deneyebilir miyiz?
 
-Görüşme sırası önerisi — Bir örnek göster, teknik kanıtı aç, eksik ravi deneyini göster, şu kararları al.
+Görüşmede [altı isimli örneği](overview.md#araştırma-sorusu) gösterin. Ardından [teknik provayı](#ne-kadarını-kanıtladık) ve [hazır etiketlerle ölçümün sınırlarını](../evaluation/engine-experiments.md#ad-sırası-ile-bağlantıların-karşılaştırılması) açın.
 
 1. **Kabul.** Gerçek veritabanında 100 hadislik kural tabanlı panel provası ile ayrıca model ve insan incelemesi örneği S1–S2 için yeterli mi? Yüzünün de modelle çalışması bekleniyorsa gösterim takvimini buna göre ayıralım.
 2. **Veri.** Öneride Arapça kaynak Sanadset. Hazır 50'lik tablo geliştirme pilotu. Pilot dışında, altı kitabı kapsayan hangi 50 kaynak metni sabitleyelim? TÜBİTAK'ın 300'lük kümesinden seçmek için kaynak eşleşmesi ve kapsam onayı gerekir.
 3. **İnsan.** Kılavuza kimler hangi gün bakabilir? Üç uzman hedefi için iletişim ve teslim günlerini belirleyelim. Biri katılamazsa önerideki iki uzman seçeneğini kullanalım mı? İki uzmanın da yetişmediği durumda eksik ölçümleri nasıl teslim edeceğimizi kararlaştıralım.
-4. **Takvim.** Final raporu, demo süresi, teslim günü ve beş formun imza durumunu teyit edelim. Eksik ravi uyarısını ek deney olarak tutalım mı?
+4. **Takvim.** Final raporu, demo süresi, teslim günü ve beş formun imza durumunu teyit edelim.
 
 Toplantıdan çıkarken her açık işin yanına **isim, gün ve teslim edilecek dosyayı** yazın. Kararları görüşmeden sonra [toplantı kaydına](supervisor-meetings.md) işleyin.
 
@@ -66,6 +66,10 @@ S1–S2 testinin kaynağı [test_hundred_hadiths_from_api_to_graph_and_back](../
 - İki dosyayı [to_reference.py](../../giraffegraph-core/evaluation/annotation/to_reference.py) ile karşılaştır. Boş satır, eksik süre ve zincir ayraçlarını kontrol et. Tek kişinin çıktısını nihai referans sayma.
 - Uzmanlar anlaşmazlıkları ve uzlaşılanlardan rastgele 10 hadisi birbirlerinin cevaplarını görmeden inceler. Çoğunluk kararı alınır. Üç ayrı yanıtta öğe tartışmalı sayılır, ana puandan ayrılır. İki uzmanlı yedek planda da uzlaşılamayanlar ayrılır.
 - Uyum ve süreleri raporla. Nihai referansı dondur. Sistemi inceleyen kişi referansı üretmemiş olmalı. Efe bu rol için önerilir. Deniz panelin teknik kontrolünü yapabilir.
+
+**Danışman onayına bağlı küçük deney.** Final kümesinden ayrı 10 alıştırmada, metindeki adları geçiş sırasıyla numaralandırın. İki kişi sistem cevabını görmeden “kim kimden aktardı” çiftlerini ayrı ayrı yazsın. Bir ad iki kaynaktan aktarıyorsa iki ok yazılabilir. Emin olunmayan okları uzman için ayırın. Adlarda anlaşmazlık varsa önce hangi metin parçasının kastedildiğini belirleyin. Bağlantılardaki uyumu ve ek süreyi ölçün. Bu alıştırma S3’teki dört koşulun ve S4’teki bağımsız etiketlemenin dışında kalır.
+
+**Devam kararı.** Okları güvenilir biçimde etiketleyebilirsek, yeni metinlerde aynı uzman süresinde kaç gerçek eksiğin bulunduğunu karşılaştıralım. [Bağlantı uyarısını](../evaluation/engine-experiments.md#ad-sırası-ile-bağlantıların-karşılaştırılması), ad ve bağlantı sayılarıyla yapılan basit sıralamayla sınayalım. Uyarı ek fayda sağlamazsa basit sıralamayı kullanalım. Etiketleyiciler okların anlamında uzlaşamazsa önce kılavuzu düzeltelim.
 
 **Teknik gösterim (S1–S2 → final).** Alperen sabit 100 girdi ve test çıktısını, Deniz ayrı bir örneğin panel işlem kaydını, Efe grafın kanıt denetimini hazırlar. Aynı önerilerin kontrol öncesini, sonrasını ve insan kararından sonraki hâlini koruyun. İstemi de değiştirirseniz farkın kontrolden mi istemden mi geldiğini bilemezsiniz. Aynı çalışmada bekleyen aday, kabul edilen aday ve gerçekten grafa yazılan olguyu ayrı sayın.
 

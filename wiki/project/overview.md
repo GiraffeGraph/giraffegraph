@@ -49,6 +49,8 @@ Bir sistem yalnızca emin olduğu isimleri yazarsa yazdıklarının çoğu doğr
 
 F1 bu iki oranın harmonik ortalamasıdır. **Sıra için ayrıca** bir hadisteki ad listesinin baştan sona eksiksiz ve doğru sırada eşleşmesine bakarız. Bu bile paralel zincirlerin sınırlarını veya her bağlantının doğruluğunu tek başına ölçmez. [Puanlayıcı](../../giraffegraph-core/evaluation/scorer.py) · [Ölçüm sınırları](../evaluation/correctness-measurement.md)
 
+**Altı isim de yerindeyse ne eksik kalabilir?** İfta’nın `AbuDawud:ifta-90817` kaydında model altı adı da doğru sırada buluyor. İfta’ya göre İbn Şihâb iki kişiden aktarıyor. İki yol da Ebû Hüreyre’ye ulaşıyor. Model ise Ebû Seleme’nin Ebû Hüreyre’den aktardığı bağlantıyı vermiyor. Bir ismi alıntıda aramak bu eksiği ortaya çıkaramaz. [İki yolun karşılaştırması ve sayım yöntemi](../evaluation/engine-experiments.md#ad-sırası-ile-bağlantıların-karşılaştırılması)
+
 ## Çerçeve
 
 | Hangi iş? | Hangi soruya cevap veriyor? |
