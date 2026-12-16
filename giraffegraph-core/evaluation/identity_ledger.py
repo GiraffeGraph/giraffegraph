@@ -82,20 +82,24 @@ def load_ar_sanad(chains_path, narrators_path):
     return {"all": documents}, people
 
 
+def ifta_mentions(row):
+    names = row["names"]
+    if isinstance(names, str):
+        names = ast.literal_eval(names)
+    return [
+        (plain, int(narrator_id))
+        for _, plain, narrator_id in names or []
+        if narrator_id is not None and int(narrator_id) not in PLACEHOLDER_IDS
+    ]
+
+
 def load_ifta(hadiths_path, narrators_path):
     """Mentions in text order per hadith, grouped by collection. Placeholder ids are dropped."""
     books = defaultdict(list)
     with open(hadiths_path, encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line)
-            names = row["names"]
-            if isinstance(names, str):
-                names = ast.literal_eval(names)
-            document = [
-                (plain, int(narrator_id))
-                for _, plain, narrator_id in names or []
-                if narrator_id is not None and int(narrator_id) not in PLACEHOLDER_IDS
-            ]
+            document = ifta_mentions(row)
             if document:
                 books[row["coll"]].append(document)
     people = {}
@@ -182,9 +186,17 @@ def confusable_people(documents):
     return {name: sorted(counts) for name, counts in by_name.items() if len(counts) > 1}
 
 
+@dataclass(frozen=True)
+class Reuse:
+    document: int
+    position: int
+    level: int
+    person: int
+
+
 def replay(documents, people, policy, rng, ledger=None, tally=None, reviewer_error=0.0,
-           confusable=None):
-    """Run the documents through the ledger. `tally=None` warms the ledger without counting."""
+           confusable=None, reuses=None):
+    """Warm or score a ledger. Optional unreviewed uses are indexed into this call's order."""
     ledger = ledger if ledger is not None else Ledger()
     if policy.fixed_level is None:
         for name in policy.start_levels:
@@ -209,10 +221,10 @@ def replay(documents, people, policy, rng, ledger=None, tally=None, reviewer_err
                 tally.reviewer_wrong += 1
         return answer
 
-    for document in documents:
+    for doc_index, document in enumerate(documents):
         names = [name for name, _ in document]
         truth = [person for _, person in document]
-        proposals, reused = [], []
+        proposals, reuse_levels = [], []
         for index, person in enumerate(truth):
             keys = context_keys(names, index)
             level = level_of(names[index])
@@ -222,19 +234,19 @@ def replay(documents, people, policy, rng, ledger=None, tally=None, reviewer_err
                 answer = ask(names[index], person)
                 ledger.record(keys, answer)
                 proposals.append(answer)
-                reused.append(False)
+                reuse_levels.append(None)
             elif policy.audit_rate and rng.random() < policy.audit_rate:
                 answer = ask(names[index], person)
                 if answer != stored and policy.fixed_level is None:
                     ledger.refine(names[index])
                 ledger.record(keys, answer)
                 proposals.append(answer)
-                reused.append(False)
+                reuse_levels.append(None)
             else:
                 proposals.append(stored)
-                reused.append(True)
-        for index, was_reused in enumerate(reused):
-            if not was_reused:
+                reuse_levels.append(level)
+        for index, used_level in enumerate(reuse_levels):
+            if used_level is None:
                 continue
             stored = proposals[index]
             flagged = policy.guard and (
@@ -250,8 +262,11 @@ def replay(documents, people, policy, rng, ledger=None, tally=None, reviewer_err
                 else:
                     tally.guard_questions_on_correct += 1
                 ledger.record(context_keys(names, index), answer)
-            elif stored != truth[index]:
-                tally.silent_wrong += 1
+            else:
+                if reuses is not None:
+                    reuses.append(Reuse(doc_index, index, used_level, stored))
+                if stored != truth[index]:
+                    tally.silent_wrong += 1
     return ledger, tally
 
 

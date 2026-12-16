@@ -15,7 +15,7 @@ hangisi tutmadı, hangi koşulda.
 
 ## Statü
 
-Keşif aşaması (2026-10-13). İlk betikler `data/cache-and-ledger/data/` altındadır.
+Keşif aşaması. İlk betikler `data/cache-and-ledger/data/` altındadır.
 Kimlik defteri benzetimi testleriyle birlikte Core'un `main` dalındadır. Bu sayfa projenin iddiasının
 hadis verisindeki destek kanıtıdır (`wiki/project/overview.md`, "Çerçeve"). Sonuçlar tek kişinin tek oturumunda üretildi; ekip ve danışman görmedi. Sayfadaki yorumlar
 öneridir.
@@ -156,6 +156,60 @@ Aday kimliğine bağlı kararda bu pay yapısı gereği 0'dır. İstem değişin
 kalır; yöntem değişince (kural tabanlı çıkarım ravi adına fiil yapıştırır) üçte biri hedefini kaybeder.
 Tek model, tek veri kümesi; gerçek karar yoktur, ölçülen hedeflerin örtüşmesidir.
 
+## Sonuç 2c — Yeni bir karar hangi kayıtları yeniden açmalı?
+
+**16 Aralık 2026, keşif deneyi.** İfta benzetiminde uyarıların %92,7'si etiketle çelişen bir kullanımı
+buluyor. Aynı uyarılar bütün sessiz hataların yalnız %15,5'ini yakalıyor. İki oran da beş sıranın
+toplamları üzerinden hesaplandı. Birim tek bir ad geçişi. Bir hadiste birden çok geçiş olabilir.
+
+Örneğin ilk kayıtta Ali'nin aktardığı S için 1 numaralı kişi seçilsin. Daha sonra Veli'nin aktardığı S için
+de aynı kimlik kullanılsın. Bir inceleme Veli → S için 2 numaralı kişiyi gösterirse Veli → S geçen kayıtları
+yeniden açabiliriz. Ali'nin aktardığı S için bu gerekçe yok. Örnek kurgusal, [testte çalışır](../../giraffegraph-core/evaluation/tests/test_reuse_audit.py).
+
+**Yöntem.** Sonuç 2'deki kuralla daralan defter her kullanımda hangi kapsamdan cevap aldığını kaydeder.
+İlk tur bitince incelemeden geçen cevaplara bakılır. Kullanılan kapsamdan daha dar bir eşleşme varsa
+en ayrıntılı olan seçilir. Kimlik farklıysa kullanım sıraya girer. Sıra kesinleşince saklı etiketlerle
+karşılaştırılır. Bu, aynı veri üzerinde geriye dönük bir denetimdir. İleriye dönük tahmin başarısı ölçülmedi.
+
+| Veri | Sessiz hata | Ek soru | Çelişkide bulunan | Rastgele beklenen | Kapsamı daralan ada öncelik verilirse beklenen |
+|---|---:|---:|---:|---:|---:|
+| AR-Sanad, 27.056 zincir, 150.904 geçiş | 2.098,8 | 356,4 | 344,0 | 6,1 | 20,7 |
+| İfta, 34.681 hadis, 205.514 geçiş | 2.040,0 | 340,6 | 315,8 | 4,2 | 13,9 |
+
+[Ölçüm dosyasında](../../giraffegraph-core/evaluation/results/2026-12-16-reuse-audit/extra-tables-reuse.json)
+`runs` dizisinin beş sıra ortalamaları. Her sırada üç seçime aynı sayıda ek soru ayrıldı, eşit puanlarda
+rastgele seçimin beklentisi alındı. Yalnız en sık kullanılan anahtarın geçişlerine öncelik vermek iki
+kümede de bu bütçelerde sıfır isabet verdi. Kapsam ve anahtar başına etiketle uyuşmayan en yüksek
+farklı belge sayısı İfta'da sıraya göre 105–287, AR-Sanad'da 127–355. Bu, bir cevabın farklı kişilere
+uygulanmasıyla da oluşabilir. İlk cevabın kendi kaydında yanlış olduğunu göstermez.
+
+**Daha basit kontrol.** Yalnız öğrenci ve ad eşleşmesine bakmak İfta'da 265,4 uyarıda 248,2
+uyuşmazlık buldu. Bu sıranın bütçesi farklı. İfta'da komşular metin sırasından gelir, ayrı zincir
+kolları yan yana gelebilir. Kimlik etiketleri ve komşuluk tarihsel kesinlik taşımaz.
+
+**Tek sorunun etkisi.** İkinci turda grubun ilk uyarısına etiketle birebir uyumlu yanıt verildiği
+ve aynı yanıtın gruba uygulandığı varsayıldı. İfta'da beş sıra ortalaması aşağıda.
+
+| İşlem | Ek soru | Düzeltilen | Yeni hata | Aynı sayıda uyarıyı tek tek rastgele incelemenin beklenen düzeltmesi |
+|---|---:|---:|---:|---:|
+| Öneriyi otomatik uygula | 0 | 301,6 | 24,8 | 0 |
+| Öğrenci ve ad başına sor | 143,8 | 286,2 | 6,8 | 133,3 |
+| Öğrenci, ad ve hoca başına sor | 216,4 | 309,8 | 2,8 | 200,6 |
+| Her uyarıya ayrı sor | 340,6 | 315,8 | 0 | 315,8 |
+
+Öneri, ilgili kayıtları inceleyiciye birlikte göstermek. İkinci yanıt kusursuz olsa bile aynı yazımlar
+farklı kişilere ait olabildiği için toplu değiştirme zarar verebilir. Süre kazancı ve gerçek uzman
+davranışı ölçülmedi. H4'ün ilk tur soru ve hata hesabı ayrı tutulur.
+
+**Sınırlar.** Aynı ad dizilerinden ilk belgeyi tutunca İfta'da 31.397 belgede 298,6 uyarının 281,8'i,
+AR-Sanad'da 26.820 zincirde 285,6 uyarının 268'i etikete göre isabetli (`deduplicated`).
+Ayrı bir denemede ilk turda birden çok kişiye giden adlar sorulduğunda %5 olasılıkla başka bir etiket
+seçildi (`noisy`). İfta'da isabet %56,3'e, AR-Sanad'da %57,8'e indi. Gerçek uzman hata oranı bilinmiyor.
+
+**Küçük gösterim.** `ifta_sample` aynı 300 hadisi (1.777 kullanılabilir geçiş) 100 sırada boş defterle
+işler. Ortalama 24,03 sessiz hatadan 1,82'si işaretlendi. 32 sırada hiç uyarı gelmedi. Bunlar bağımsız
+örneklemler sayılamaz. Cuma görüşmesinde mekanizmayı kurgusal örnekle, kapsamı büyük veriyle gösterin.
+
 ## Sonuç 3: aynı benzetim hadis dışında
 
 Bağlam anahtarı (önceki dizgi, dizgi). Biyomedikal derlemlerde bir dizgi belge başına bir kez sayıldı.
@@ -253,6 +307,7 @@ Bir alt ajan 2026-10-13'te birincil dizinlerden çekti; künyeler ayrıca doğru
 - `data/cache-and-ledger/data/explore-copy-check-bc5cdr.py`, `copy-check-bc5cdr.json` — Sonuç 4
 - `giraffegraph-core/evaluation/identity_ledger.py`, `evaluation/results/2026-10-13-identity-ledger/identity-ledger.json` — iki veri kümesinde tekrar, görülmemiş kitap, yanılan inceleyici
 - `giraffegraph-core/evaluation/decision_reapplication.py`, `evaluation/results/2026-10-13-identity-ledger/decision-reapplication.json` — Sonuç 2b
+- `giraffegraph-core/evaluation/reuse_audit.py`, `data/eval/sixbooks-fresh/reference.jsonl` — Sonuç 2c ve küçük kümenin hadis kimlikleri
 - `data/eval/ar-sanad-identity/` — zincirler ve ravi tablosu
 - `data/work/ifta_sixbooks.jsonl`, `data/raw/ifta-kaggle/corpus-original/ifta_narrators.json` — İfta mention'ları ve ravi kataloğu
 - `data/README.md`, "4. Two biomedical corpora" — MedMentions ve BC5CDR kaynakları, lisans beyanları
@@ -262,6 +317,8 @@ Sağlamlık kontrolleri (teke indirme, dosya sırası, akrabalık payı, ret def
 kontrolü oturum içinde koşuldu; çıktıları dosya olarak kayıtlı değil.
 
 ## Verification checklist
+
+- [ ] [Geriye dönük denetim komutu](../../giraffegraph-core/evaluation/README.md#retrospective-identity-audit) çalıştırılınca `ar_sanad` bölümü kayıtlı sonuçla eşleşiyor
 
 - [ ] `python3 -I data/cache-and-ledger/data/explore-scoped-ledger.py data/eval/ar-sanad-identity/chains.jsonl data/eval/ar-sanad-identity/narrators.csv` çıktısı Sonuç 2 tablosuyla aynı
 - [ ] `python3 -I data/cache-and-ledger/data/explore-ledger-domains.py chains data/eval/ar-sanad-identity/chains.jsonl` çıktısı Sonuç 3'ün ilk satırıyla aynı
@@ -278,4 +335,4 @@ kontrolü oturum içinde koşuldu; çıktıları dosya olarak kayıtlı değil.
 
 ## Last updated
 
-2026-10-13
+2026-12-16

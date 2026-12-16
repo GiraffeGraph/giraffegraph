@@ -198,10 +198,17 @@ Pilot dosyası notu: `wiki/sources/claude-science-results/pilot_sample.json` iç
 
 [İnceleme kuyruğu analizi](engine-experiments.md) aynı sayıda ad önerisinde güven sıralaması ile kanıt kontrolünü karşılaştırır (L3). Ayrıca hazır İfta etiketlerine göre eksik isim içeren hadisleri işaretlemeyi sınar (L1, M2). [100 hadislik gerçek veritabanı testi](../project/roadmap.md) graf ve kanıt kaydının tutarlılığını denetler. Üçü de insan incelemesinin etkisinden ayrı ölçümlerdir.
 
+### Kimlik kararının başka kayıtlara etkisi — 2026-12-16
+
+[Karar defteri deneyi, Sonuç 2c](decision-ledger-experiments.md#sonuç-2c--yeni-bir-karar-hangi-kayıtları-yeniden-açmalı)
+İfta'nın 205.514 ad geçişinde, yeni bir kimlik kararıyla çelişen kullanımları geriye dönük işaretler.
+Beş sıranın toplamında uyarıların %92,7'si etiketle uyuşmayan bir kullanım buldu. Sessiz hataların
+%15,5'i işaretlendi. Bu L2 benzetimi, hazır adlar ve kimlik etiketleri kullanır.
+
 ## Ölçülmemiş olanlar
 
 - İnsan altın standardı ve kodlayıcılar arası uyum (L1 mutlak değerleri)
-- L2: sistemin ürettiği düğümlerin doğru kişiye bağlanması; ölçülen yalnız referans üzerindeki ad yazımı taban çizgisidir
+- L2: motorun çıkardığı düğümlerin doğru kişiye bağlanması ve gerçek inceleyiciyle kimlik kararının yeniden kullanımı
 - `NARRATED_FROM` ilişki düzeyi P/R; pilot ve motor deneyleri yalnız mention düzeyini ve sıra uyumunu ölçtü
 - Property düzeyi şema sapması, muâsara / likâ / tabaka kural ihlalleri
 - HITL: red oranı, doğrulanmış üçlü başına uzman saniyesi (kayıt altyapısı Core'da var: `review_decisions.duration_ms`; hiçbir koşuda inceleme kararı verilmedi, veri yok)
