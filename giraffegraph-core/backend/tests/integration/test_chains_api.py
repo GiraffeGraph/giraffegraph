@@ -38,6 +38,27 @@ class LowConfidenceFirstNarratorProvider:
         return output
 
 
+class ParallelTeachersProvider:
+    provider_name = "parallel-teachers-test"
+
+    def generate_structured(
+        self,
+        *,
+        prompt: str,
+        schema_name: str,
+        payload: dict[str, Any],
+        model: str | None = None,
+    ) -> dict[str, Any]:
+        output = RuleBasedIsnadProvider().generate_structured(
+            prompt=prompt, schema_name=schema_name, payload=payload, model=model
+        )
+        # The same student names two teachers, each in the first position.
+        first, _, second = output["relations"]
+        second["properties"]["position"] = 1
+        output["relations"] = [first, second]
+        return output
+
+
 def _client() -> TestClient:
     get_container.cache_clear()
     return TestClient(create_app())
@@ -174,6 +195,37 @@ def test_tahwil_hadith_returns_two_chains_in_order_with_quotes_and_acceptance() 
             TAHWIL_SOURCE[mention["source_start_offset"] : mention["source_end_offset"]]
             == narrator["name"]
         )
+
+
+def test_links_sharing_a_position_keep_both_teachers_and_their_own_evidence() -> None:
+    client = _client()
+    provider = ParallelTeachersProvider()
+    get_container().extraction_management_service.provider_registry = StaticLLMProviderRegistry(
+        providers=[provider]
+    )
+    project_id = _isnad_project(client)
+    ref = "example:1"
+    units = _load(client, project_id, {ref: "حدثنا يحيى عن زيد وحدثنا يحيى عن بكر"})
+    for _ in range(2):
+        _process(client, project_id, [units[ref]], provider=provider.provider_name)
+
+    neighbours = client.get(
+        f"/api/projects/{project_id}/chains/narrator", params={"name": "يحيى"}
+    ).json()
+    assert {item["name"] for item in neighbours["narrated_from"]} == {"زيد", "بكر"}
+
+    view = _chains(client, project_id, ref)
+    assert len(view["runs"]) == 2
+    (chain,) = view["chains"]
+    assert len(chain["links"]) == 2
+    assert {
+        (link["position"], link["from_narrator"], link["to_narrator"],
+         link["evidence"][0]["quote"], link["acceptance"]["rule_code"])
+        for link in chain["links"]
+    } == {
+        (1, "يحيى", "زيد", "يحيى عن زيد", "candidate_relation_valid"),
+        (1, "يحيى", "بكر", "يحيى عن بكر", "candidate_relation_valid"),
+    }
 
 
 def test_human_decision_is_reported_with_reviewer_and_time() -> None:

@@ -123,7 +123,7 @@ export function HadithChains({
               <h4 id="chains-title">{view.chains.length > 1 ? "Zincirler" : "Zincir"}</h4>
               {view.chains.length > 0 ? (
                 <p className="muted small measure">
-                  Yukarıdan aşağıya okunur: üstteki ravi hadisi bir alttakinden almıştır.
+                  Her ok, üstteki ravinin hadisi alttaki raviden aldığını gösterir.
                   {view.chains.length > 1
                     ? ` Bu hadis ${view.chains.length} ayrı zincirle aktarılmış.`
                     : ""}{" "}
@@ -192,6 +192,7 @@ function ChainColumn({
   selectedNarrator: string | null;
   onSelectNarrator: (name: string) => void;
 }) {
+  const sharedPosition = new Set(chain.links.map((link) => link.position)).size < chain.links.length;
   const renderNarrator = (name: string) => (
     <li>
       <NarratorButton
@@ -207,15 +208,24 @@ function ChainColumn({
     <article className="chain-column">
       <header>
         <strong>{chain.chain_no}. zincir</strong>
-        <span className="muted small num">{chain.narrators.length} ravi</span>
+        <span className="muted small num">
+          {sharedPosition ? `${chain.links.length} bağlantı` : `${chain.narrators.length} ravi`}
+        </span>
       </header>
+      {sharedPosition ? (
+        <p className="muted small">
+          Aynı sırada birden fazla bağlantı var. Her bağlantı kendi alıntısıyla ayrı gösteriliyor.
+        </p>
+      ) : null}
       <ol className="chain-list">
         {chain.links.map((link, index) => {
           const previous = chain.links[index - 1];
-          const continues = previous !== undefined && previous.to_narrator === link.from_narrator;
+          const continues = !sharedPosition && previous?.to_narrator === link.from_narrator;
           return (
-            <Fragment key={link.position}>
-              {previous !== undefined && !continues ? (
+            <Fragment key={JSON.stringify([link.position, link.from_narrator, link.to_narrator])}>
+              {sharedPosition ? (
+                <li className="chain-position muted small">{link.position}. sıra</li>
+              ) : previous !== undefined && !continues ? (
                 <li className="chain-gap">
                   <Icon name="alert" />
                   Zincir burada kesik: aradaki bağlantı grafa yazılmamış.

@@ -13,7 +13,7 @@ yapıyordu" sorusunun cevabı buradadır.
 - Out: metrik tanımları ve ölçüm sonuçları (`wiki/evaluation/correctness-measurement.md`), çalıştırma
   komutları (`giraffegraph-core/README.md`, `giraffegraph-core/evaluation/README.md`)
 
-Statü: bu davranış `giraffegraph-core` reposunun `main` dalındadır (`origin`, 2026-10-13). Ekip ve danışman onayı yoktur, ADR yazılmamıştır. Tasarımın kaynağı
+Statü: uygulanan davranış. Ekip ve danışman onayı yoktur, ADR yazılmamıştır. Tasarımın kaynağı
 `wiki/sources/claude-science-results/05_kod_degisiklik_listesi.md` içindeki önerilerdir. Akış gerçek Postgres ve
 Neo4j'e karşı testle ve gerçek LLM çağrılarıyla koşulmuştur ("Doğrulama durumu").
 
@@ -42,6 +42,11 @@ hadis metni ──► isnad bölütleme ──► zincir başına çağrı ─�
 - Commit edilmiş zincirler `/api/projects/{id}/chains` altındaki uçlardan okunur: commit edilmiş hadisler,
   bir hadisin zincirleri (alıntı ve kabul kaydıyla), bir ravi ve komşuları. Paneldeki "Zincirleri oku" adımı
   bu uçları kullanır.
+- Bir kaynakta aynı zincir ve sırada A → B ile A → C birlikte bulunabilir. Okuma servisi iki ucu da
+  karşılaştırır. Aynı bağlantı birden çok koşuda yer alıyorsa en yeni koşunun kanıtı gösterilir.
+  Sırası ortak bağlantılar varsa panel her oku kendi alıntısı ve kabul kaydıyla ayrı gösterir.
+  Kimin kimden aktardığı `links` alanından okunur. `narrators` listesinin yan yana iki elemanından
+  bağlantı türetmek, örnekte B → A gibi kayıtsız bir bağ üretebilir.
 
 ## İsnad şablonu
 
@@ -140,8 +145,8 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 
 | Ne | Durum | Kaynak |
 |---|---|---|
-| Bellek içi depoyla testler | `cd giraffegraph-core/backend && uv run pytest -q`: 285 test toplanır, 273 geçer, 12 atlanır (2026-10-12). Atlanan 12 test `real_db` işaretlidir | `giraffegraph-core/backend/tests/` |
-| Gerçek veritabanı | `real_db` işaretli 12 test Alembic göçlerini, isnad akışını ve karar kaydını Postgres ve Neo4j'e karşı koşar. 2026-10-12'de yerel konteynerlerde PostgreSQL 16 ve Neo4j 5.26'ya karşı 12'si de geçti; o koşunun çıktısı dosya olarak kayıtlı değil. Yeniden üretim: `GG_TEST_POSTGRES_DSN`, `GG_TEST_NEO4J_URI`, `GG_TEST_NEO4J_PASSWORD` tanımlanıp `uv run pytest -q -m real_db` | `giraffegraph-core/backend/tests/conftest.py`, `tests/integration/test_realdb_*.py` |
+| Bellek içi depoyla testler | 16 Aralık 2026'da 274 test geçti. Gerçek veritabanı isteyen 13 test atlandı. | `giraffegraph-core/backend/tests/` |
+| Gerçek veritabanı | Aynı tarihte PostgreSQL 16 ve Neo4j 5 ile 287 testin tamamı geçti. Yüz hadislik turda okunabilen bağlantılar grafla karşılaştırılır. | [Çalıştırma](../../../giraffegraph-core/README.md#run-the-backend-tests) · `giraffegraph-core/backend/tests/integration/test_realdb_isnad_flow.py` |
 | Gerçek LLM | `anthropic` sağlayıcısıyla Claude Haiku 5.5 (effort `low`) 300 hadiste üç koşulda koşuldu (2026-10-12) | `giraffegraph-core/evaluation/results/2026-10-12-sixbooks300/`, `wiki/evaluation/engine-experiments.md` |
 | İnsan incelemesi | Hiçbir koşuda inceleme kararı verilmedi | aynı |
 
@@ -176,6 +181,8 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 - `giraffegraph-core/backend/src/app/bootstrap/container.py` — sağlayıcı ve strateji kaydı
 - `giraffegraph-core/backend/src/app/domain/exploration/chains.py`,
   `application/use_cases/exploration_management.py`, `interfaces/api/routers/chains.py` — zincir okuma
+- `giraffegraph-core/backend/tests/integration/test_chains_api.py` ve
+  `giraffegraph-core/frontend/src/modules/graph/components/hadith-chains.tsx` — aynı sıra, farklı bağlantılar
 - `giraffegraph-core/backend/src/app/interfaces/api/routers/ingestion.py` — toplu yükleme ve işleme uçları
 - `giraffegraph-core/backend/src/app/infrastructure/persistence/neo4j/repositories.py` — `commit_bundle`,
   `LOOKUP_INDEX_STATEMENTS`
@@ -190,6 +197,8 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 - `giraffegraph-core/docs/guides/isnad-demo.md` — boş backend'den zincir okumaya API çağrı sırası
 
 ## Verification checklist
+
+- [ ] `test_links_sharing_a_position_keep_both_teachers_and_their_own_evidence` iki koşudan sonra iki hocanın da birer kez ve kendi alıntılarıyla döndüğünü doğruluyor
 
 - [ ] `cd giraffegraph-core/backend && uv run pytest -q` geçiyor ve sayılar "Doğrulama durumu" tablosuyla aynı
 - [ ] Üç tablodaki her kod `grep -rn "<kod>" giraffegraph-core/backend/src` ile bulunuyor
@@ -210,4 +219,4 @@ girilen adaylara uygulanmaz (`pipeline_management.py:_grounding_segments`).
 
 ## Last updated
 
-2026-10-13
+2026-12-16

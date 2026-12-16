@@ -188,7 +188,7 @@ class ChainExplorationService:
             )
         }
         narrators: dict[str, ChainNarrator] = {}
-        links: dict[tuple[int, int], ChainLink] = {}
+        links: dict[tuple[int, int, str, str], ChainLink] = {}
         # Runs come newest first, so a fact committed twice is shown as its latest run wrote it.
         for run in committed_runs:
             if run.source_unit_id != source_unit.source_unit_id:
@@ -245,12 +245,15 @@ class ChainExplorationService:
                 chain_no = _as_int(relation.properties.get("chain_no"))
                 position = _as_int(relation.properties.get("position"))
                 sigha = relation.properties.get("sigha")
+                student = names[relation.from_candidate_ref]
+                teacher = names[relation.to_candidate_ref]
+                # Different endpoints can share a position in a branching isnad.
                 links.setdefault(
-                    (chain_no, position),
+                    (chain_no, position, normalize_text(student), normalize_text(teacher)),
                     ChainLink(
                         position=position,
-                        from_narrator=names[relation.from_candidate_ref],
-                        to_narrator=names[relation.to_candidate_ref],
+                        from_narrator=student,
+                        to_narrator=teacher,
                         sigha=str(sigha) if sigha is not None else None,
                         evidence=[
                             locate_evidence(
@@ -265,7 +268,7 @@ class ChainExplorationService:
                 )
 
         chains: dict[int, NarratorChain] = {}
-        for (chain_no, _), link in sorted(links.items()):
+        for (chain_no, _, _, _), link in sorted(links.items()):
             chains.setdefault(chain_no, NarratorChain(chain_no=chain_no)).links.append(link)
         view.chains = list(chains.values())
         view.narrators = sorted(narrators.values(), key=_first_mention_offset)
