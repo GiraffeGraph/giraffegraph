@@ -198,6 +198,12 @@ Pilot dosyası notu: `wiki/sources/claude-science-results/pilot_sample.json` iç
 
 [İnceleme kuyruğu analizi](engine-experiments.md) aynı sayıda ad önerisinde güven sıralaması ile kanıt kontrolünü karşılaştırır (L3). Ayrıca hazır İfta etiketlerine göre eksik isim içeren hadisleri işaretlemeyi sınar (L1, M2). [100 hadislik gerçek veritabanı testi](../project/roadmap.md) graf ve kanıt kaydının tutarlılığını denetler. Üçü de insan incelemesinin etkisinden ayrı ölçümlerdir.
 
+### İsim, sıra ve bağlantı — 2026-12-16
+
+[Bağlantı deneyi](engine-experiments.md#ad-sırası-ile-bağlantıların-karşılaştırılması) aynı adlar verildiğinde metin sırası ile modelin çıkardığı yönlü çiftleri karşılaştırır. İfta M2 ölçümünde çok zincirli 72 hadisin 46'sında adlar aynı sırayla eşleşti. Bunların 20'sinde bağlantılar farklıydı.
+
+[Etiket aracı](../../giraffegraph-core/evaluation/annotation/to_reference.py) isimleri ve sıralarını puanlar. İki dolu listede adlar M1 ile aynı sıradaysa `||` sınırlarının farklı olduğu hadisleri de ayrıca bildirir. Ortak devam bir kez yazıldığı için bu sınırlar bağlantıları belirlemeye yetmez. Bağlantıları insan referansıyla ölçmek için, örneğin metindeki adları numaralandırıp her yönlü çifti iki kişinin bağımsız işaretlemesi gerekir. Bu ek görev danışman onayı bekleyen bir öneridir.
+
 ### Kimlik kararının başka kayıtlara etkisi — 2026-12-16
 
 [Karar defteri deneyi, Sonuç 2c](decision-ledger-experiments.md#sonuç-2c--yeni-bir-karar-hangi-kayıtları-yeniden-açmalı)
@@ -209,7 +215,7 @@ Beş sıranın toplamında uyarıların %92,7'si etiketle uyuşmayan bir kullan�
 
 - İnsan altın standardı ve kodlayıcılar arası uyum (L1 mutlak değerleri)
 - L2: motorun çıkardığı düğümlerin doğru kişiye bağlanması ve gerçek inceleyiciyle kimlik kararının yeniden kullanımı
-- `NARRATED_FROM` ilişki düzeyi P/R; pilot ve motor deneyleri yalnız mention düzeyini ve sıra uyumunu ölçtü
+- İnsan referansına göre `NARRATED_FROM` çiftleri, tekrarlı adların ayrıştırılması ve tam yol uyumu
 - Property düzeyi şema sapması, muâsara / likâ / tabaka kural ihlalleri
 - HITL: red oranı, doğrulanmış üçlü başına uzman saniyesi (kayıt altyapısı Core'da var: `review_decisions.duration_ms`; hiçbir koşuda inceleme kararı verilmedi, veri yok)
 - Model etkisi: 300 hadiste tek model ve tek effort düzeyi koşuldu (Claude Haiku 5.5, `low`); açık modeller koşulmadı
@@ -226,7 +232,7 @@ Beş sıranın toplamında uyarıların %92,7'si etiketle uyuşmayan bir kullan�
 | Arapça kaynak ve örneklem | Geliştirme pilotu final testi için kullanılmaz | `data/README.md` D, `wiki/thesis/tubitak/form.md` §2.2 |
 | Etiketleme kılavuzu + iki kodlayıcı + kör atama tablosu | Altın standardın güvenilirliği | `wiki/thesis/proposal/proposal.md` §6 |
 | İçerik-adresli karar hedefi (C3) | Kimlik kararının yeniden çıkarımda taşınması için gerekir. Bağımsız metin etiketlemesi bu işi beklemez | `wiki/sources/claude-science-results/05_kod_degisiklik_listesi.md` C3 |
-| Hadis-kapsamlı kenar anahtarı (C5) | Aynı çiftin farklı hadislerdeki aktarımları tek kenara çöker; zincir düzeyi metrik ölçülemez | aynı belge C5, `giraffegraph-core/backend/src/app/infrastructure/persistence/neo4j/repositories.py` |
+| Hadis-kapsamlı kenar anahtarı (C5) | İsnad şablonu aynı çifti hadis, zincir ve konuma göre ayırır. Okuma sırasında iki uç da hesaba katılır. | [İsnad şablonu](../domains/hadith/isnad-pipeline.md#isnad-şablonu) |
 | Ravi otorite listesi ve lisansı | L2'nin referansı. Adaylar: İfta ravi profilleri (20.957), AR-Sanad ravi tablosu (18.298). İkisi de 2026-10-12'de indirildi; lisans beyanları kayıtlı, kaynaklardan alınmış yazılı izin kayıtlı değil | `wiki/sources/claude-science-results/03_revize_deney_protokolu.md` §1.3, `wiki/evaluation/related-work.md`, `data/README.md` |
 | L4 soru kümesi (yapısal / yol-ağ / karar) | Graf katmanının RAG'a üstünlüğünün tek testi | aynı belge §3.3 |
 

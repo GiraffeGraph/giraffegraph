@@ -6,7 +6,8 @@ Two sheets:  prints inter-annotator agreement as mutual F1 under M1 and M2
              way round) and each annotator's mean seconds_spent per hadith.
 
 In the `narrators` column mentions are separated by " | " and parallel chains
-by " || "; chains are concatenated in order.
+by " || ". The score uses concatenated mentions. For matching M1 lists we
+also report disagreements about the positions of the chain separators.
 
 Usage:
   python evaluation/annotation/to_reference.py <filled.tsv> --out reference.jsonl
@@ -25,11 +26,11 @@ REQUIRED = ("hadith_id", "narrators", "seconds_spent")
 
 
 def parse_narrators(cell: str):
-    return [m.strip() for chain in cell.split("||") for m in chain.split("|") if m.strip()]
+    return [m.strip() for m in cell.split("|") if m.strip()]
 
 
 def read_sheet(path):
-    """Returns {hadith_id: {"mentions": [...], "seconds": float | None}} in sheet order."""
+    """Keep each nonempty chain's length alongside the ordered mentions."""
     with open(path, encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh, delimiter="\t")
         missing = [c for c in REQUIRED if c not in (reader.fieldnames or [])]
@@ -47,7 +48,12 @@ def read_sheet(path):
                 seconds = float(seconds) if seconds else None
             except ValueError:
                 raise ValueError(f"{path}: {hid}: seconds_spent is not a number: {seconds!r}") from None
-            out[hid] = {"mentions": parse_narrators(row["narrators"] or ""), "seconds": seconds}
+            chains = [parse_narrators(c) for c in (row["narrators"] or "").split("||")]
+            out[hid] = {
+                "mentions": [m for chain in chains for m in chain],
+                "lengths": [len(chain) for chain in chains if chain],
+                "seconds": seconds,
+            }
     if not out:
         raise ValueError(f"{path}: no labelled rows")
     return out
@@ -71,6 +77,22 @@ def agreement(sheet_a, sheet_b):
             f"only in first: {', '.join(only_a) or '-'}; only in second: {', '.join(only_b) or '-'}"
         )
     return scorer.score(mentions_of(sheet_a), mentions_of(sheet_b), n_boot=0)
+
+
+def describe_boundaries(sheet_a, sheet_b):
+    # Compare separators only when every position has an unambiguous counterpart.
+    compared = 0
+    different = []
+    for hid, a in sheet_a.items():
+        b = sheet_b[hid]
+        names = [scorer.normalise(m) for m in a["mentions"]]
+        if not names or not all(names) or names != [scorer.normalise(m) for m in b["mentions"]]:
+            continue
+        compared += 1
+        if a["lengths"] != b["lengths"]:
+            different.append(hid)
+    return (f"different chain boundaries in {len(different)} of {compared} matching M1 lists: "
+            f"{', '.join(different) or '-'}")
 
 
 def describe_seconds(name, sheet):
@@ -112,8 +134,9 @@ def main(argv=None):
             print(
                 f"{criterion} mutual F1: {r['f1']:.4f} "
                 f"(matched {r['tp']}, only in first {r['fn']}, only in second {r['fp']}; "
-                f"identical chains {r['exact_chain_rate']:.4f})"
+                f"ordered mention agreement {r['exact_chain_rate']:.4f})"
             )
+        print(describe_boundaries(*sheets))
     for name, sheet in zip(args.sheets, sheets):
         print(describe_seconds(name, sheet))
     return 0

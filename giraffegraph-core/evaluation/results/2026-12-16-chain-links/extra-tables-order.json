@@ -1,0 +1,30 @@
+{
+  "sha256": "137de4c28c4f7ddac55d3cef994b37c0f7f62497ab8288ca7b224dc325fc76f2",
+  "records": 34995,
+  "excluded": {
+    "no_graph_or_too_short": 815,
+    "incomplete_or_repeated_steps": 1684,
+    "placeholder_or_repeated_id": 2411,
+    "in_sample": 300
+  },
+  "single": {
+    "hadiths": 24755,
+    "exact_pairs": 24036,
+    "branching": 0,
+    "missing": 719,
+    "extra": 719,
+    "tp": 109738,
+    "fp": 739,
+    "fn": 739
+  },
+  "multiple": {
+    "hadiths": 5030,
+    "exact_pairs": 37,
+    "branching": 4988,
+    "missing": 4991,
+    "extra": 4990,
+    "tp": 23829,
+    "fp": 6728,
+    "fn": 8641
+  }
+}

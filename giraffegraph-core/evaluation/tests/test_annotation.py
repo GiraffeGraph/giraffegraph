@@ -147,6 +147,26 @@ def test_two_sheets_report_mutual_f1_and_mean_seconds(tmp_path, capsys):
     assert "30.0" in printed  # both annotators average 30 s over the rows they timed
 
 
+def test_identical_mention_lists_can_hide_a_chain_boundary_disagreement(tmp_path, capsys):
+    a, b = tmp_path / "a.tsv", tmp_path / "b.tsv"
+    write_sheet(a, [
+        ("Book:1", "زيد | عمر || حسن", "", ""),
+        ("Book:2", "زيد | عمر || حسن", "", ""),
+        ("Book:3", "زيد | عمر", "", ""),
+    ])
+    write_sheet(b, [
+        ("Book:1", "زَيْد || عمر | حسن", "", ""),
+        ("Book:2", "زيد|عمر||حسن", "", ""),
+        ("Book:3", "بكر || عمر", "", ""),
+    ])
+    assert to_reference.main([str(a), str(b)]) == 0
+    report = capsys.readouterr().out
+    assert "M1 mutual F1: 0.8750" in report
+    assert "ordered mention agreement 0.6667" in report
+    assert "different chain boundaries in 1 of 2 matching M1 lists: Book:1" in report
+    assert "Book:2" not in report and "Book:3" not in report
+
+
 def test_two_sheets_must_cover_the_same_hadiths(tmp_path, capsys):
     a, b = tmp_path / "a.tsv", tmp_path / "b.tsv"
     write_sheet(a, [("Nasai:693", "سفيان", "", "")])

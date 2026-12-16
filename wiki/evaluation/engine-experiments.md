@@ -8,7 +8,7 @@ neyi gösterip neyi göstermediğini tek yerde tutmak. Ham sayılar sonuç dosya
 
 ## Scope
 
-- In: koşullar, veri kümeleri, referansın niteliği, mention uyumu, eşli farklar, değer-alıntı kapısının
+- In: koşullar, veri kümeleri, referansın niteliği, mention ve yönlü çift uyumu, eşli farklar, değer-alıntı kapısının
   yakalama gücü, inceleme yükü, maliyet, Sonnet yapılandırma hatası, ad yazımıyla kimlik taban çizgisi
 - Out: katman modeli ve metrik tanımları (`wiki/evaluation/correctness-measurement.md`), boru hattı
   davranışı ve neden kodları (`wiki/domains/hadith/isnad-pipeline.md`), çalıştırma komutları
@@ -34,6 +34,31 @@ insan altın standardı yoktur ve hiçbir koşuyu insan incelemedi.
 İkinci satırda 88 hadise bakmak, 87 eksik listenin 64'üne ulaşır. Aynı 294 hadisten 88’ini eşit olasılıkla, tekrarsız seçseydik beklenen sayı 88 × 87 / 294 ≈ 26 olurdu. Bu, rastgele seçim için matematiksel beklentidir. Kalan 206 hadisin 23'ünde de eksik vardır. Uyarı verilen hadiste gerçekten atlanan ad ile kuralın bulduğu ad farklı olabilir. Eklenen veya sırası değişen isimler de tam eşleşmeyi bozabilir. Çalışmaların yazılabilen alt kümeleri farklı olduğu için bu tabloyla modelleri sıralamayın.
 
 **Öneri.** Uyarıyı insanın bakacağı hadisleri sıralamak için sınayın. Otomatik ad eklemeyin. Aynı sayıda hadisi rastgele seçmekle karşılaştırın, eksik bulunan hadis sayısını ve inceleme süresini kaydedin. Geliştirme sırasında görülmemiş metinler ve bağımsız insan referansıyla tekrarlayın. Bu yardımcı deney motora eklenmedi, K0–K4 koşullarını değiştirmez.
+
+## Ad sırası ile bağlantıların karşılaştırılması
+
+**16 Aralık 2026 · İfta etiketlerine göre keşif analizi.** İsnad ipuçlarıyla hadisin tamamını alan koşuda (`haiku-llm_isnad_whole`) 300 kaydın 294'ü grafa yazıldı. Aşağıdaki iki yönteme de aynı 294 kaydın aynı adlarını verdik. Biri metinde yan yana gelen adları bağlıyor. Diğeri modelin önerdiği ve kontrolleri geçen “kim kimden aktardı” bağlantılarını kullanıyor. [Betik](../../giraffegraph-core/evaluation/chain_links.py) · [Dört koşulun sonuçları](../../giraffegraph-core/evaluation/results/2026-12-16-chain-links/extra-tables-links.json)
+
+| İfta'daki farklı yol sayısı | Hadis | Ad eşleşmesi | Sırayla bağla · F1 | Model bağlantıları · F1 | Fark ve %95 aralık, puan |
+|---|---:|---|---:|---:|---:|
+| Bir | 222 | M1 katı | 91,05 | 91,73 | +0,68 [0,05 – 1,21] |
+| Birden çok | 72 | M1 katı | 54,81 | 67,49 | +12,68 [10,42 – 14,90] |
+| Bir | 222 | M2 gevşek | 94,24 | 94,96 | +0,72 [0,07 – 1,25] |
+| Birden çok | 72 | M2 gevşek | 68,70 | 85,22 | +16,53 [13,25 – 19,96] |
+
+**Bir örnek.** `AbuDawud:ifta-90817` için altı adın sırası katı eşleşmede bile tutuyor. İfta yolları 1→2→3→4→6 ve 1→2→3→5→6. Model beş bağlantıyı bulmuş, 4→6 yok. Üstelik 3→4 ve 3→5 aynı sırayı taşıyor. Okuma servisi bu iki oku ayrı gösterir. Eksik 4→6 için ayrıca kaynak incelemesi gerekir. Sıra tek başına yeterli olsaydı 4→5 de varmış gibi görünürdü.
+
+**Ne kadarını yakalıyoruz?** M2 ile çok zincirli 72 kaydın 46'sında adlar ve sıraları bütünüyle eşleşiyor. Bu 46 kaydın **20'sinde bağlantılar farklı**. Tek zincirlilerde 159 tam listenin birinde fark var. Çok zincirlilerde 449 referans bağlantısından 346'sı örtüşüyor, 103'ü eksik, 19 bağlantı fazladan. Bütün bağlantıların aynı olduğu kayıt sayısı 27/72. F1 puanı ile eksiksiz hadis oranını ayrı okuyun.
+
+**Sayım.** Her hadiste İfta'nın her yolunda art arda gelen adlardan yönlü çiftler üretilir. Aynı çift bir kez sayılır. Adların farklı normalleştirilmiş yazımları, ilk geçiş sırasıyla ve bağlantılara bakmadan bire bir eşlenir. Bu eşleme iki yöntem için ortaktır. Ad listesi ölçümü tekrarları korur. Aynı yazımlı farklı kişiler, ortak çiftin hangi yollarda yer aldığı ve tam yol sırası çift puanının dışındadır. `AbuDawud:ifta-91723` içindeki iki özdeş yol gruplamada tek sayıldı. Referans oluşturulurken metinde anılmayan 33 derleyici dışı adım atlanmış (`provenance.json`). Bu yüzden referanstaki komşuluk da tartışmalı olabilir. F1 tüm çiftler üzerinden hesaplandı. Aralık için aynı hadisler iki yöntemde birlikte, geri koyarak 2.000 kez örneklendi (tohum 0). Aralık etiket hatasını, ilişkili metinleri ve yeni model çalıştırmalarını kapsamaz.
+
+**İnceleme önerisi.** Bir hadiste, bağlantısız adlar dahil, kendisinden dışarı ok çıkmayan birden fazla farklı ad varsa o hadisi incelemeye seçtik. M2'de en az bir bağlantı eksiği görülen 106 kaydın 41'i işaretlendi, 65'i kaçtı. İşaretlenen 41 kaydın 21'inde en az bir eksik çiftin iki adı da mevcut. Ad uyarısının seçtiği 88 kayda ek olarak bu kural 15 kayıt buluyor. Bu 15'inin hepsinde iki ucu da bulunan eksik bir bağlantı var. 12'sinde ad sırası da eksiksiz uyuşuyor.
+
+Aynı 41 yer için rastgele seçimin beklenen getirisi 14,8, en düşük bağlantı güveninin getirisi 27 kayıttır. Basitçe “farklı ad sayısı − 1 − bağlantı sayısı” büyükten küçüğe sıralandığında eşitliklere göre 38–41 kayıt bulunabilir. Yeni uyarının bu basit sayıma üstünlüğü açık değil. Kural bu veri üzerinde seçildi. İfta referansının kendisinde de 14/300 kayıtta birden çok bitiş var. Otomatik tamamlama yapmayın. Yeni örneklerde eşit inceleme süresinde insanın doğruladığı eksikleri karşılaştırın.
+
+**Görüntüleme kontrolü.** 294 kayıtta uçları da sayınca 1.284 bağlantı, yalnız hadis, zincir ve sıra sayınca 1.234 konum var. 29 hadiste 45 konumu birden çok bağlantı paylaşıyor. Yalnızca konuma göre tekilleştirme 50 bağlantıyı gizler. [Okuma servisi](../domains/hadith/isnad-pipeline.md) için yerel önbellekten yapılan kontrolde 1.284 bağlantının tamamı alıntı ve kabul kaydıyla döndü. Ayrı koşul olan `haiku-llm_isnad_chain` için önbellek tekrarı `IbnMajah:ifta-111276` kaydında arşivden bir fazla bağlantı üretti. Deneyde kaynak sabit tutuldu ve bütün puanlar arşivdeki `candidates.jsonl` üzerinden hesaplandı.
+
+**Daha geniş kontrol.** [İfta kimlikleri ile sıra deneyi](../../giraffegraph-core/evaluation/results/2026-12-16-chain-links/extra-tables-order.json) ilk 300 kimliği çıkarır. Kalan 34.695 kaydın 29.785'inde ad kimlikleri tekil, yollarla uyumlu ve eksiksizdir. Bu seçili grupta metin komşuluğu tek yollu 24.755 kaydın 24.036'sında, çok yollu 5.030 kaydın yalnızca 37'sinde tüm çiftleri verir. 4.988 çok yollu kayıtta en az bir kişiye birden çok ok girer veya o kişiden birden çok ok çıkar. Her kişiyi bir kez yazan bir liste hangi sıraya konursa konsun bunu gösteremez. Bu kontrol model kullanmaz. Aynı kaynağın seçilmiş alt kümesidir ve bağımsız uzman doğrulaması sağlamaz.
 
 ## Tasarım
 
@@ -282,7 +307,7 @@ hükmü değildir (`data/README.md`, "What the labels are").
 - Referans insan altın standardı değildir; İfta etiketlerinde derleyici notundaki raviler tutarsız
   etiketlenmiştir ve sistem bunları çıkardığında yanlış sayılır (`data/README.md`, "Caveats").
 - Hiçbir koşuda inceleme kararı verilmedi; HITL'in katkısı ve uzman süresi ölçülmedi.
-- Ölçüm mention düzeyindedir. `NARRATED_FROM` ilişkileri için ayrı P / R hesaplanmadı.
+- Yönlü çift ölçümü hadis içinde ad yazımlarını eşler. Ravi kimliğini ve yolun tamamını doğrulamaz.
 - 300 hadislik kümede tek model ve tek effort düzeyi koşuldu (Claude Haiku 5.5, `low`).
 - Modelin isnadı metinden mi çıkardığı, eğitim verisinden mi hatırladığı ayrıştırılmadı.
 - Her koşul bir kez koşuldu; aynı koşulun tekrarları arasındaki oynaklık kayıtlı değil.
@@ -313,6 +338,7 @@ hükmü değildir (`data/README.md`, "What the labels are").
 
 ## Verification checklist
 
+- [ ] `python giraffegraph-core/evaluation/chain_links.py` çıktısı `2026-12-16-chain-links/extra-tables-links.json` ile aynı
 - [ ] "Mention uyumu" tablosundaki her sayı `2026-10-12-sixbooks300/compare-ifta.md` içindeki satırla eşleşiyor
 - [ ] Kapı tablosundaki sayılar ilgili koşunun `analysis-ifta/analysis.json:gate_table` alanıyla eşleşiyor
 - [ ] `python giraffegraph-core/evaluation/identity_baseline.py --reference-chains data/eval/sixbooks-fresh/reference_chains.jsonl`

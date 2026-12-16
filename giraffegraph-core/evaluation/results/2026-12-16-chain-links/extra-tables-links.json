@@ -1,0 +1,893 @@
+{
+  "bootstrap": {
+    "unit": "hadith",
+    "resamples": 2000,
+    "seed": 0
+  },
+  "reference": {
+    "hadiths": 300,
+    "multiple_terminals": 14
+  },
+  "runs": {
+    "rule": {
+      "processed": 300,
+      "committed": 300,
+      "links_by_position_and_endpoints": 1308,
+      "positions": 1308,
+      "shared_positions": 0,
+      "hadiths_with_shared_positions": 0,
+      "M1": {
+        "all": {
+          "hadiths": 300,
+          "ordered": 28,
+          "ordered_with_different_pairs": 2,
+          "exact_pairs": 27,
+          "extracted_links": {
+            "tp": 729,
+            "fp": 579,
+            "fn": 751,
+            "precision": 0.557339,
+            "recall": 0.492568,
+            "f1": 0.522956
+          },
+          "text_order": {
+            "tp": 729,
+            "fp": 589,
+            "fn": 751,
+            "precision": 0.553111,
+            "recall": 0.492568,
+            "f1": 0.521086
+          },
+          "paired_delta_f1_ci95": [
+            0.00077,
+            0.003114
+          ]
+        },
+        "single": {
+          "hadiths": 227,
+          "ordered": 26,
+          "ordered_with_different_pairs": 0,
+          "exact_pairs": 27,
+          "extracted_links": {
+            "tp": 581,
+            "fp": 394,
+            "fn": 444,
+            "precision": 0.595897,
+            "recall": 0.566829,
+            "f1": 0.581
+          },
+          "text_order": {
+            "tp": 581,
+            "fp": 394,
+            "fn": 444,
+            "precision": 0.595897,
+            "recall": 0.566829,
+            "f1": 0.581
+          },
+          "paired_delta_f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multiple": {
+          "hadiths": 73,
+          "ordered": 2,
+          "ordered_with_different_pairs": 2,
+          "exact_pairs": 0,
+          "extracted_links": {
+            "tp": 148,
+            "fp": 185,
+            "fn": 307,
+            "precision": 0.444444,
+            "recall": 0.325275,
+            "f1": 0.375635
+          },
+          "text_order": {
+            "tp": 148,
+            "fp": 195,
+            "fn": 307,
+            "precision": 0.431487,
+            "recall": 0.325275,
+            "f1": 0.370927
+          },
+          "paired_delta_f1_ci95": [
+            0.002101,
+            0.007784
+          ]
+        },
+        "review": {
+          "missing": 266,
+          "flagged": 7,
+          "flagged_missing": 7,
+          "flagged_missing_with_both_names": 4,
+          "flagged_missing_despite_order": 1,
+          "flagged_with_positive_deficit": 6,
+          "name_alerts": 0,
+          "additional_to_name_alerts": {
+            "hadiths": 7,
+            "missing": 7,
+            "missing_with_both_names": 4,
+            "missing_despite_order": 1
+          },
+          "random_expected": 6.207,
+          "by_deficit": {
+            "min": 6,
+            "expected": 6.884,
+            "max": 7
+          },
+          "by_lowest_link_confidence": {
+            "min": 1,
+            "expected": 6.318,
+            "max": 7
+          }
+        }
+      },
+      "M2": {
+        "all": {
+          "hadiths": 300,
+          "ordered": 147,
+          "ordered_with_different_pairs": 8,
+          "exact_pairs": 141,
+          "extracted_links": {
+            "tp": 1193,
+            "fp": 115,
+            "fn": 287,
+            "precision": 0.91208,
+            "recall": 0.806081,
+            "f1": 0.855811
+          },
+          "text_order": {
+            "tp": 1194,
+            "fp": 124,
+            "fn": 286,
+            "precision": 0.905918,
+            "recall": 0.806757,
+            "f1": 0.853467
+          },
+          "paired_delta_f1_ci95": [
+            0.000397,
+            0.004401
+          ]
+        },
+        "single": {
+          "hadiths": 227,
+          "ordered": 138,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 139,
+          "extracted_links": {
+            "tp": 899,
+            "fp": 76,
+            "fn": 126,
+            "precision": 0.922051,
+            "recall": 0.877073,
+            "f1": 0.899
+          },
+          "text_order": {
+            "tp": 899,
+            "fp": 76,
+            "fn": 126,
+            "precision": 0.922051,
+            "recall": 0.877073,
+            "f1": 0.899
+          },
+          "paired_delta_f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multiple": {
+          "hadiths": 73,
+          "ordered": 9,
+          "ordered_with_different_pairs": 7,
+          "exact_pairs": 2,
+          "extracted_links": {
+            "tp": 294,
+            "fp": 39,
+            "fn": 161,
+            "precision": 0.882883,
+            "recall": 0.646154,
+            "f1": 0.746193
+          },
+          "text_order": {
+            "tp": 295,
+            "fp": 48,
+            "fn": 160,
+            "precision": 0.860058,
+            "recall": 0.648352,
+            "f1": 0.739348
+          },
+          "paired_delta_f1_ci95": [
+            0.000431,
+            0.013305
+          ]
+        },
+        "review": {
+          "missing": 136,
+          "flagged": 7,
+          "flagged_missing": 7,
+          "flagged_missing_with_both_names": 7,
+          "flagged_missing_despite_order": 5,
+          "flagged_with_positive_deficit": 6,
+          "name_alerts": 0,
+          "additional_to_name_alerts": {
+            "hadiths": 7,
+            "missing": 7,
+            "missing_with_both_names": 7,
+            "missing_despite_order": 5
+          },
+          "random_expected": 3.173,
+          "by_deficit": {
+            "min": 6,
+            "expected": 6.438,
+            "max": 7
+          },
+          "by_lowest_link_confidence": {
+            "min": 1,
+            "expected": 3.709,
+            "max": 7
+          }
+        }
+      }
+    },
+    "haiku-llm_schema_whole": {
+      "processed": 300,
+      "committed": 190,
+      "links_by_position_and_endpoints": 853,
+      "positions": 834,
+      "shared_positions": 19,
+      "hadiths_with_shared_positions": 14,
+      "M1": {
+        "all": {
+          "hadiths": 190,
+          "ordered": 96,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 97,
+          "extracted_links": {
+            "tp": 763,
+            "fp": 88,
+            "fn": 156,
+            "precision": 0.896592,
+            "recall": 0.83025,
+            "f1": 0.862147
+          },
+          "text_order": {
+            "tp": 736,
+            "fp": 126,
+            "fn": 183,
+            "precision": 0.853828,
+            "recall": 0.800871,
+            "f1": 0.826502
+          },
+          "paired_delta_f1_ci95": [
+            0.019735,
+            0.050519
+          ]
+        },
+        "single": {
+          "hadiths": 153,
+          "ordered": 96,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 97,
+          "extracted_links": {
+            "tp": 608,
+            "fp": 37,
+            "fn": 80,
+            "precision": 0.942636,
+            "recall": 0.883721,
+            "f1": 0.912228
+          },
+          "text_order": {
+            "tp": 611,
+            "fp": 45,
+            "fn": 77,
+            "precision": 0.931402,
+            "recall": 0.888081,
+            "f1": 0.909226
+          },
+          "paired_delta_f1_ci95": [
+            -0.012961,
+            0.014269
+          ]
+        },
+        "multiple": {
+          "hadiths": 37,
+          "ordered": 0,
+          "ordered_with_different_pairs": 0,
+          "exact_pairs": 0,
+          "extracted_links": {
+            "tp": 155,
+            "fp": 51,
+            "fn": 76,
+            "precision": 0.752427,
+            "recall": 0.670996,
+            "f1": 0.709382
+          },
+          "text_order": {
+            "tp": 125,
+            "fp": 81,
+            "fn": 106,
+            "precision": 0.606796,
+            "recall": 0.541126,
+            "f1": 0.572082
+          },
+          "paired_delta_f1_ci95": [
+            0.110711,
+            0.163881
+          ]
+        },
+        "review": {
+          "missing": 87,
+          "flagged": 14,
+          "flagged_missing": 14,
+          "flagged_missing_with_both_names": 4,
+          "flagged_missing_despite_order": 0,
+          "flagged_with_positive_deficit": 12,
+          "name_alerts": 172,
+          "additional_to_name_alerts": {
+            "hadiths": 0,
+            "missing": 0,
+            "missing_with_both_names": 0,
+            "missing_despite_order": 0
+          },
+          "random_expected": 6.411,
+          "by_deficit": {
+            "min": 12,
+            "expected": 12.795,
+            "max": 14
+          },
+          "by_lowest_link_confidence": {
+            "min": 9,
+            "expected": 10.371,
+            "max": 11
+          }
+        }
+      },
+      "M2": {
+        "all": {
+          "hadiths": 190,
+          "ordered": 127,
+          "ordered_with_different_pairs": 5,
+          "exact_pairs": 125,
+          "extracted_links": {
+            "tp": 823,
+            "fp": 28,
+            "fn": 96,
+            "precision": 0.967098,
+            "recall": 0.895539,
+            "f1": 0.929944
+          },
+          "text_order": {
+            "tp": 786,
+            "fp": 76,
+            "fn": 133,
+            "precision": 0.911833,
+            "recall": 0.855277,
+            "f1": 0.88265
+          },
+          "paired_delta_f1_ci95": [
+            0.028634,
+            0.06448
+          ]
+        },
+        "single": {
+          "hadiths": 153,
+          "ordered": 103,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 104,
+          "extracted_links": {
+            "tp": 623,
+            "fp": 22,
+            "fn": 65,
+            "precision": 0.965891,
+            "recall": 0.905523,
+            "f1": 0.934734
+          },
+          "text_order": {
+            "tp": 626,
+            "fp": 30,
+            "fn": 62,
+            "precision": 0.954268,
+            "recall": 0.909884,
+            "f1": 0.931548
+          },
+          "paired_delta_f1_ci95": [
+            -0.012821,
+            0.014589
+          ]
+        },
+        "multiple": {
+          "hadiths": 37,
+          "ordered": 24,
+          "ordered_with_different_pairs": 4,
+          "exact_pairs": 21,
+          "extracted_links": {
+            "tp": 200,
+            "fp": 6,
+            "fn": 31,
+            "precision": 0.970874,
+            "recall": 0.865801,
+            "f1": 0.915332
+          },
+          "text_order": {
+            "tp": 160,
+            "fp": 46,
+            "fn": 71,
+            "precision": 0.776699,
+            "recall": 0.692641,
+            "f1": 0.732265
+          },
+          "paired_delta_f1_ci95": [
+            0.14993,
+            0.215446
+          ]
+        },
+        "review": {
+          "missing": 58,
+          "flagged": 14,
+          "flagged_missing": 14,
+          "flagged_missing_with_both_names": 6,
+          "flagged_missing_despite_order": 4,
+          "flagged_with_positive_deficit": 12,
+          "name_alerts": 50,
+          "additional_to_name_alerts": {
+            "hadiths": 4,
+            "missing": 4,
+            "missing_with_both_names": 3,
+            "missing_despite_order": 2
+          },
+          "random_expected": 4.274,
+          "by_deficit": {
+            "min": 12,
+            "expected": 12.526,
+            "max": 14
+          },
+          "by_lowest_link_confidence": {
+            "min": 7,
+            "expected": 7.629,
+            "max": 9
+          }
+        }
+      }
+    },
+    "haiku-llm_isnad_whole": {
+      "processed": 300,
+      "committed": 294,
+      "links_by_position_and_endpoints": 1284,
+      "positions": 1234,
+      "shared_positions": 45,
+      "hadiths_with_shared_positions": 29,
+      "M1": {
+        "all": {
+          "hadiths": 294,
+          "ordered": 152,
+          "ordered_with_different_pairs": 4,
+          "exact_pairs": 152,
+          "extracted_links": {
+            "tp": 1156,
+            "fp": 128,
+            "fn": 295,
+            "precision": 0.900312,
+            "recall": 0.796692,
+            "f1": 0.845338
+          },
+          "text_order": {
+            "tp": 1110,
+            "fp": 204,
+            "fn": 341,
+            "precision": 0.844749,
+            "recall": 0.76499,
+            "f1": 0.802893
+          },
+          "paired_delta_f1_ci95": [
+            0.031775,
+            0.052206
+          ]
+        },
+        "single": {
+          "hadiths": 222,
+          "ordered": 148,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 150,
+          "extracted_links": {
+            "tp": 882,
+            "fp": 37,
+            "fn": 122,
+            "precision": 0.959739,
+            "recall": 0.878486,
+            "f1": 0.917317
+          },
+          "text_order": {
+            "tp": 885,
+            "fp": 55,
+            "fn": 119,
+            "precision": 0.941489,
+            "recall": 0.881474,
+            "f1": 0.910494
+          },
+          "paired_delta_f1_ci95": [
+            0.00047,
+            0.012114
+          ]
+        },
+        "multiple": {
+          "hadiths": 72,
+          "ordered": 4,
+          "ordered_with_different_pairs": 3,
+          "exact_pairs": 2,
+          "extracted_links": {
+            "tp": 274,
+            "fp": 91,
+            "fn": 173,
+            "precision": 0.750685,
+            "recall": 0.612975,
+            "f1": 0.674877
+          },
+          "text_order": {
+            "tp": 225,
+            "fp": 149,
+            "fn": 222,
+            "precision": 0.601604,
+            "recall": 0.503356,
+            "f1": 0.548112
+          },
+          "paired_delta_f1_ci95": [
+            0.104223,
+            0.148975
+          ]
+        },
+        "review": {
+          "missing": 142,
+          "flagged": 41,
+          "flagged_missing": 41,
+          "flagged_missing_with_both_names": 12,
+          "flagged_missing_despite_order": 4,
+          "flagged_with_positive_deficit": 38,
+          "name_alerts": 271,
+          "additional_to_name_alerts": {
+            "hadiths": 2,
+            "missing": 2,
+            "missing_with_both_names": 2,
+            "missing_despite_order": 2
+          },
+          "random_expected": 19.803,
+          "by_deficit": {
+            "min": 38,
+            "expected": 39.146,
+            "max": 41
+          },
+          "by_lowest_link_confidence": {
+            "min": 36,
+            "expected": 36.0,
+            "max": 36
+          }
+        }
+      },
+      "M2": {
+        "all": {
+          "hadiths": 294,
+          "ordered": 205,
+          "ordered_with_different_pairs": 21,
+          "exact_pairs": 188,
+          "extracted_links": {
+            "tp": 1259,
+            "fp": 25,
+            "fn": 192,
+            "precision": 0.98053,
+            "recall": 0.867677,
+            "f1": 0.920658
+          },
+          "text_order": {
+            "tp": 1198,
+            "fp": 116,
+            "fn": 253,
+            "precision": 0.91172,
+            "recall": 0.825637,
+            "f1": 0.866546
+          },
+          "paired_delta_f1_ci95": [
+            0.040086,
+            0.067758
+          ]
+        },
+        "single": {
+          "hadiths": 222,
+          "ordered": 159,
+          "ordered_with_different_pairs": 1,
+          "exact_pairs": 161,
+          "extracted_links": {
+            "tp": 913,
+            "fp": 6,
+            "fn": 91,
+            "precision": 0.993471,
+            "recall": 0.909363,
+            "f1": 0.949558
+          },
+          "text_order": {
+            "tp": 916,
+            "fp": 24,
+            "fn": 88,
+            "precision": 0.974468,
+            "recall": 0.912351,
+            "f1": 0.942387
+          },
+          "paired_delta_f1_ci95": [
+            0.000696,
+            0.01254
+          ]
+        },
+        "multiple": {
+          "hadiths": 72,
+          "ordered": 46,
+          "ordered_with_different_pairs": 20,
+          "exact_pairs": 27,
+          "extracted_links": {
+            "tp": 346,
+            "fp": 19,
+            "fn": 101,
+            "precision": 0.947945,
+            "recall": 0.774049,
+            "f1": 0.852217
+          },
+          "text_order": {
+            "tp": 282,
+            "fp": 92,
+            "fn": 165,
+            "precision": 0.754011,
+            "recall": 0.630872,
+            "f1": 0.686967
+          },
+          "paired_delta_f1_ci95": [
+            0.132532,
+            0.199587
+          ]
+        },
+        "review": {
+          "missing": 106,
+          "flagged": 41,
+          "flagged_missing": 41,
+          "flagged_missing_with_both_names": 21,
+          "flagged_missing_despite_order": 14,
+          "flagged_with_positive_deficit": 38,
+          "name_alerts": 88,
+          "additional_to_name_alerts": {
+            "hadiths": 15,
+            "missing": 15,
+            "missing_with_both_names": 15,
+            "missing_despite_order": 12
+          },
+          "random_expected": 14.782,
+          "by_deficit": {
+            "min": 38,
+            "expected": 38.793,
+            "max": 41
+          },
+          "by_lowest_link_confidence": {
+            "min": 27,
+            "expected": 27.0,
+            "max": 27
+          }
+        }
+      }
+    },
+    "haiku-llm_isnad_chain": {
+      "processed": 300,
+      "committed": 295,
+      "links_by_position_and_endpoints": 1253,
+      "positions": 1203,
+      "shared_positions": 44,
+      "hadiths_with_shared_positions": 32,
+      "M1": {
+        "all": {
+          "hadiths": 295,
+          "ordered": 142,
+          "ordered_with_different_pairs": 7,
+          "exact_pairs": 138,
+          "extracted_links": {
+            "tp": 1121,
+            "fp": 131,
+            "fn": 324,
+            "precision": 0.895367,
+            "recall": 0.775779,
+            "f1": 0.831294
+          },
+          "text_order": {
+            "tp": 1085,
+            "fp": 195,
+            "fn": 360,
+            "precision": 0.847656,
+            "recall": 0.750865,
+            "f1": 0.79633
+          },
+          "paired_delta_f1_ci95": [
+            0.022818,
+            0.045932
+          ]
+        },
+        "single": {
+          "hadiths": 225,
+          "ordered": 136,
+          "ordered_with_different_pairs": 2,
+          "exact_pairs": 137,
+          "extracted_links": {
+            "tp": 857,
+            "fp": 43,
+            "fn": 159,
+            "precision": 0.952222,
+            "recall": 0.843504,
+            "f1": 0.894572
+          },
+          "text_order": {
+            "tp": 864,
+            "fp": 58,
+            "fn": 152,
+            "precision": 0.937093,
+            "recall": 0.850394,
+            "f1": 0.891641
+          },
+          "paired_delta_f1_ci95": [
+            -0.009816,
+            0.011059
+          ]
+        },
+        "multiple": {
+          "hadiths": 70,
+          "ordered": 6,
+          "ordered_with_different_pairs": 5,
+          "exact_pairs": 1,
+          "extracted_links": {
+            "tp": 264,
+            "fp": 88,
+            "fn": 165,
+            "precision": 0.75,
+            "recall": 0.615385,
+            "f1": 0.676056
+          },
+          "text_order": {
+            "tp": 221,
+            "fp": 137,
+            "fn": 208,
+            "precision": 0.617318,
+            "recall": 0.515152,
+            "f1": 0.561626
+          },
+          "paired_delta_f1_ci95": [
+            0.092236,
+            0.136332
+          ]
+        },
+        "review": {
+          "missing": 157,
+          "flagged": 40,
+          "flagged_missing": 40,
+          "flagged_missing_with_both_names": 12,
+          "flagged_missing_despite_order": 6,
+          "flagged_with_positive_deficit": 32,
+          "name_alerts": 271,
+          "additional_to_name_alerts": {
+            "hadiths": 2,
+            "missing": 2,
+            "missing_with_both_names": 2,
+            "missing_despite_order": 2
+          },
+          "random_expected": 21.288,
+          "by_deficit": {
+            "min": 32,
+            "expected": 35.671,
+            "max": 40
+          },
+          "by_lowest_link_confidence": {
+            "min": 35,
+            "expected": 35.179,
+            "max": 36
+          }
+        }
+      },
+      "M2": {
+        "all": {
+          "hadiths": 295,
+          "ordered": 193,
+          "ordered_with_different_pairs": 17,
+          "exact_pairs": 179,
+          "extracted_links": {
+            "tp": 1224,
+            "fp": 28,
+            "fn": 221,
+            "precision": 0.977636,
+            "recall": 0.847059,
+            "f1": 0.907675
+          },
+          "text_order": {
+            "tp": 1174,
+            "fp": 106,
+            "fn": 271,
+            "precision": 0.917188,
+            "recall": 0.812457,
+            "f1": 0.861651
+          },
+          "paired_delta_f1_ci95": [
+            0.031606,
+            0.060535
+          ]
+        },
+        "single": {
+          "hadiths": 225,
+          "ordered": 149,
+          "ordered_with_different_pairs": 2,
+          "exact_pairs": 150,
+          "extracted_links": {
+            "tp": 891,
+            "fp": 9,
+            "fn": 125,
+            "precision": 0.99,
+            "recall": 0.876969,
+            "f1": 0.930063
+          },
+          "text_order": {
+            "tp": 898,
+            "fp": 24,
+            "fn": 118,
+            "precision": 0.97397,
+            "recall": 0.883858,
+            "f1": 0.926729
+          },
+          "paired_delta_f1_ci95": [
+            -0.009403,
+            0.011557
+          ]
+        },
+        "multiple": {
+          "hadiths": 70,
+          "ordered": 44,
+          "ordered_with_different_pairs": 15,
+          "exact_pairs": 29,
+          "extracted_links": {
+            "tp": 333,
+            "fp": 19,
+            "fn": 96,
+            "precision": 0.946023,
+            "recall": 0.776224,
+            "f1": 0.852753
+          },
+          "text_order": {
+            "tp": 276,
+            "fp": 82,
+            "fn": 153,
+            "precision": 0.77095,
+            "recall": 0.643357,
+            "f1": 0.701398
+          },
+          "paired_delta_f1_ci95": [
+            0.12254,
+            0.182245
+          ]
+        },
+        "review": {
+          "missing": 116,
+          "flagged": 40,
+          "flagged_missing": 40,
+          "flagged_missing_with_both_names": 19,
+          "flagged_missing_despite_order": 10,
+          "flagged_with_positive_deficit": 32,
+          "name_alerts": 91,
+          "additional_to_name_alerts": {
+            "hadiths": 14,
+            "missing": 14,
+            "missing_with_both_names": 13,
+            "missing_despite_order": 9
+          },
+          "random_expected": 15.729,
+          "by_deficit": {
+            "min": 32,
+            "expected": 34.635,
+            "max": 40
+          },
+          "by_lowest_link_confidence": {
+            "min": 24,
+            "expected": 24.5,
+            "max": 25
+          }
+        }
+      }
+    }
+  }
+}
